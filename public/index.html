@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCB
+FINANCIAL ADVISORY – Bioacoustic biodiversity monitoring with AI</title>
+  <meta name="description" content="TCB
+FINANCIAL ADVISORY is a scalable bioacoustics platform for continuous biodiversity monitoring.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #0d1e21;
+  --bg-elevated: #102422;
+  --bg-card: #142a28;
+  --border: rgba(50, 220, 118, 0.12);
+  --text: #e8eeec;
+  --text-muted: rgba(213, 219, 230, 0.72);
+  --accent: #32dc76;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --container: 1120px;
+  --header-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+.container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+.container.narrow { max-width: 720px; }
+.center { text-align: center; }
+
+.preview-banner {
+  background: #185452; color: #e8eeec; text-align: center;
+  padding: 0.5rem 1rem; font-size: 0.85rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,30,33,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: var(--header-h);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 1rem;
+}
+.logo { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; color: var(--accent); flex-shrink: 0; }
+.main-nav {
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-left: auto;
+}
+.main-nav a { font-size: 0.95rem; color: var(--text-muted); transition: color 0.2s; }
+.main-nav a:hover { color: var(--text); }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); }
+
+/* CLIENT UPLOAD – top right only */
+.nav-upload {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d1e21 !important;
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  transition: background 0.2s, transform 0.15s;
+  margin-left: 0.25rem;
+}
+.nav-upload:hover { background: #3ee88a; color: #0d1e21 !important; }
+.nav-upload svg { flex-shrink: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); color: #0d1e21; }
+.btn-primary:hover { background: #3ee88a; }
+.btn-ghost { border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm { padding: 0.5rem 1.1rem; font-size: 0.875rem; }
+.btn-lg { padding: 0.9rem 2rem; font-size: 1rem; }
+.btn-block { width: 100%; }
+
+/* Hero */
+.hero {
+  padding: 6rem 0 5rem;
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(50,220,118,0.12), transparent), var(--bg);
+}
+.hero-inner { max-width: 720px; }
+.eyebrow {
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.1;
+  letter-spacing: -0.03em; margin-bottom: 1.25rem;
+}
+.hero-lead { font-size: 1.15rem; color: var(--text-muted); max-width: 36em; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.section { padding: 5rem 0; }
+.section-tag {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 0.5rem;
+}
+.section h2 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 0.75rem;
+}
+.section-lead { color: var(--text-muted); max-width: 40em; margin-bottom: 2.5rem; }
+.section-lead.small { font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+/* How it works */
+.hiwf { display: flex; flex-direction: column; gap: clamp(3rem,6vw,5.5rem); max-width: 1100px; margin: 0 auto; }
+.hiwf-step { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem,4vw,4rem); align-items: center; }
+.hiwf-step-reverse { direction: rtl; }
+.hiwf-step-reverse > * { direction: ltr; }
+.hiwf-copy { display: flex; flex-direction: column; gap: 0.75rem; max-width: 28em; }
+.hiwf-kick {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); display: flex; gap: 0.6rem;
+}
+.hiwf-kick span { color: rgba(213,219,230,0.45); }
+.hiwf-copy h3 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.5rem,2.4vw,2rem); letter-spacing: -0.02em; line-height: 1.15;
+}
+.hiwf-copy p { color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
+.hiwf-more {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 0.4rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text);
+}
+.hiwf-more .arrow { color: var(--accent); }
+.hiwf-visual { display: flex; align-items: center; justify-content: center; min-height: 160px; }
+.hiwf-branch { min-height: 280px; width: 100%; max-width: 520px; }
+.branch-svg { width: 100%; height: auto; max-height: 360px; }
+.hiwf-nodes { display: flex; flex-direction: column; gap: 0.75rem; }
+.hiwf-nodes .node {
+  font-size: 0.8rem; color: var(--text-muted); padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border); border-radius: 999px; background: rgba(20,42,40,0.6);
+}
+.hiwf-nodes .node:nth-child(2) { margin-left: 1.5rem; }
+.hiwf-ring { position: relative; width: 140px; height: 140px; display: grid; place-items: center; }
+.ring-core {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 2px solid rgba(50,220,118,0.5);
+  background: radial-gradient(circle, rgba(50,220,118,0.15), transparent 70%);
+}
+.ring-pulse {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(50,220,118,0.25);
+  animation: pulse-ring 3s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+.hiwf-dashboard {
+  width: min(100%, 260px); background: #0a1a1c; border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.dash-header {
+  display: flex; align-items: center; gap: 6px; padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--border); background: rgba(16,36,34,0.8);
+}
+.dash-header .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(213,219,230,0.25); }
+.dash-title { margin-left: 0.4rem; font-size: 0.7rem; color: var(--text-muted); }
+.dash-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.6rem; padding: 0.85rem; }
+.dash-chart { display: flex; align-items: flex-end; gap: 4px; height: 80px; }
+.dash-chart .bar { flex: 1; background: rgba(50,220,118,0.25); border-radius: 2px 2px 0 0; min-height: 8px; }
+.dash-chart .bar.accent { background: var(--accent); }
+.dash-map { position: relative; background: rgba(16,36,34,0.6); border-radius: 6px; height: 80px; }
+.dash-map .map-dot {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 8px rgba(50,220,118,0.6);
+}
+.dash-map .map-dot:nth-child(1) { top: 20%; left: 30%; }
+.dash-map .map-dot:nth-child(2) { top: 45%; left: 55%; }
+.dash-map .map-dot:nth-child(3) { top: 65%; left: 25%; }
+.dash-map .map-dot:nth-child(4) { top: 30%; left: 70%; }
+
+/* Profiles */
+.news-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem; margin-bottom: 0;
+}
+.news-card {
+  background: linear-gradient(165deg, rgba(20,42,40,0.95), rgba(16,36,34,0.98));
+  border: 2px solid rgba(50, 220, 118, 0.22);
+  border-radius: 18px;
+  padding: 1.75rem 1.6rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(50,220,118,0.08);
+  display: flex; flex-direction: column; gap: 0.85rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+  cursor: pointer;
+}
+.news-card:hover {
+  border-color: rgba(50, 220, 118, 0.45);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(50,220,118,0.12);
+  transform: translateY(-2px);
+}
+.news-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.news-wrap {
+  background: rgba(16, 36, 34, 0.55);
+  border: 2px solid rgba(50, 220, 118, 0.18);
+  border-radius: 20px;
+  padding: 1.5rem 1.35rem 1.75rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  margin-top: 0.5rem;
+}
+.news-label {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+}
+.news-title {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.15rem;
+  line-height: 1.3; margin: 0;
+}
+.news-excerpt {
+  color: var(--text-muted); font-size: 0.95rem; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.news-meta {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1rem;
+  font-size: 0.85rem; color: var(--text-muted); margin-top: auto; padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.news-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 0.45rem;
+}
+.news-gallery button.thumb {
+  display: block; width: 100%; aspect-ratio: 1; padding: 0;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  background: var(--bg-elevated); cursor: pointer;
+}
+.news-gallery button.thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.2s;
+}
+.news-gallery button.thumb:hover img { transform: scale(1.05); }
+.news-reactions {
+  display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+}
+.news-reactions button.react-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg-elevated);
+  font-size: 0.8rem; color: var(--text-muted); cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.news-reactions button.react-btn:hover {
+  border-color: var(--accent); color: var(--text);
+}
+.news-reactions button.react-btn.active {
+  border-color: rgba(50,220,118,0.5);
+  background: rgba(50,220,118,0.12);
+  color: var(--accent);
+}
+.news-reactions button.react-btn .count { font-variant-numeric: tabular-nums; min-width: 1ch; }
+.news-card { cursor: default; }
+.news-card .news-title,
+.news-card .news-excerpt,
+.news-card .news-meta { cursor: pointer; }
+/* Keep legacy profile classes for client detail page compatibility */
+.profile-card { cursor: pointer; }
+.profile-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.profile-card.profile-highlight {
+  border-color: rgba(50, 220, 118, 0.7);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 2px rgba(50,220,118,0.35);
+  transform: translateY(-2px);
+}
+
+.profile-header { display: flex; align-items: flex-start; gap: 1rem; }
+.profile-avatar {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--bg-elevated);
+  border: 2px solid var(--border); display: grid; place-items: center; font-size: 1.5rem; color: var(--accent); flex-shrink: 0;
+}
+.profile-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.profile-name {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin: 0.15rem 0 0.35rem;
+}
+.profile-icons { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
+.profile-stats {
+  display: flex; gap: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem;
+}
+.stat strong { display: block; font-size: 1.25rem; color: var(--accent); font-family: var(--font-display); }
+.stat span { color: var(--text-muted); font-size: 0.8rem; }
+
+.review-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.review-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;
+}
+.review-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--bg-elevated);
+  display: grid; place-items: center;
+}
+.review-author { font-weight: 600; font-size: 1.05rem; }
+.review-author-link {
+  font-weight: 600; font-size: 1.05rem; color: var(--text);
+  cursor: pointer; border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.review-author-link:hover {
+  color: var(--accent);
+  border-bottom-color: rgba(50, 220, 118, 0.5);
+}
+.review-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.review-body { font-size: 1rem; line-height: 1.65; margin-bottom: 1rem; }
+.review-views { font-size: 0.85rem; color: var(--text-muted); }
+
+.faq-list details { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+.faq-list summary {
+  font-weight: 500; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem; }
+
+.cta-section { background: linear-gradient(180deg, transparent, rgba(50,220,118,0.06)); }
+.site-footer {
+  border-top: 1px solid var(--border); padding: 2.5rem 0; font-size: 0.9rem; color: var(--text-muted);
+}
+.footer-inner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+.footer-brand strong { color: var(--accent); display: block; margin-bottom: 0.25rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.copyright { width: 100%; text-align: center; margin-top: 1rem; opacity: 0.7; }
+
+/* ========== UPLOAD PORTAL (separate view, not on homepage) ========== */
+#view-home { display: block; }
+#view-upload { display: none; min-height: calc(100vh - var(--header-h)); }
+#view-client { display: none; min-height: calc(100vh - var(--header-h)); }
+body.show-upload #view-home { display: none; }
+body.show-upload #view-upload { display: block; }
+body.show-upload #view-client { display: none; }
+body.show-upload .site-footer { display: none; }
+body.show-client #view-home { display: none; }
+body.show-client #view-upload { display: none; }
+body.show-client #view-admin { display: none; }
+body.show-client #view-client { display: block; }
+body.show-client .site-footer { display: none; }
+
+/* Client profile details page */
+.client-page { padding: 2.5rem 0 4rem; }
+.client-page .back {
+  font-size: 0.9rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+.client-page .back:hover { color: var(--accent); }
+.client-hero {
+  display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.75rem 1.5rem; margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.client-hero-avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: var(--bg-elevated); border: 2px solid var(--border);
+  display: grid; place-items: center; font-size: 2.25rem; color: var(--accent); flex-shrink: 0;
+}
+.client-hero h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin: 0.2rem 0 0.5rem;
+}
+.client-hero-meta {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+  color: var(--text-muted); font-size: 0.9rem;
+}
+.client-stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem; margin-bottom: 1.75rem;
+}
+.client-stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+.client-stat-card strong {
+  display: block; font-family: var(--font-display); font-size: 1.4rem; color: var(--accent);
+}
+.client-stat-card span { font-size: 0.8rem; color: var(--text-muted); }
+.client-detail-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.35rem 1.5rem; margin-bottom: 1.25rem;
+}
+.client-detail-card h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; margin-bottom: 1rem;
+}
+.client-info-list {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem 1.5rem; font-size: 0.95rem;
+}
+.client-info-list dt { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.15rem; }
+.client-info-list dd { margin: 0; word-break: break-word; }
+.profile-card { cursor: pointer; }
+.profile-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .client-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .client-hero-meta { justify-content: center; }
+  .client-info-list { grid-template-columns: 1fr; }
+}
+
+.upload-page { padding: 3rem 0 5rem; }
+.upload-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.upload-top .back {
+  font-size: 0.9rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.upload-top .back:hover { color: var(--accent); }
+.upload-intro h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.8rem,4vw,2.4rem); letter-spacing: -0.02em; margin: 0.4rem 0 0.75rem;
+}
+.upload-intro .lead { color: var(--text-muted); max-width: 36em; margin-bottom: 2rem; }
+.user-auth-tabs {
+  display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.user-auth-tabs button {
+  padding: 0.55rem 1.1rem; border-radius: 999px; font-size: 0.9rem;
+  border: 1px solid var(--border); color: var(--text-muted);
+}
+.user-auth-tabs button.active, .user-auth-tabs button:hover {
+  background: rgba(50,220,118,0.12); color: var(--accent); border-color: var(--border);
+}
+.user-portal-nav {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+}
+.user-portal-nav button {
+  padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.88rem;
+  border: 1px solid transparent; color: var(--text-muted);
+}
+.user-portal-nav button.active, .user-portal-nav button:hover {
+  background: rgba(50,220,118,0.12); color: var(--accent); border-color: var(--border);
+}
+.user-portal-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem; margin-bottom: 1.25rem;
+}
+.user-portal-bar .who { font-size: 0.9rem; color: var(--text-muted); }
+.user-portal-bar .who strong { color: var(--text); }
+.user-panel { display: none; }
+.user-panel.active { display: block; }
+.auth-error {
+  color: #ff8a8a; font-size: 0.85rem; margin: 0.5rem 0 0; min-height: 1.2em;
+}
+.dest-options {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+}
+.dest-option {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 1rem 1.1rem; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-elevated);
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+}
+.dest-option:has(input:checked) {
+  border-color: var(--accent); background: rgba(50,220,118,0.08);
+}
+.dest-option input { accent-color: var(--accent); margin-right: 0.4rem; }
+.dest-option strong { display: inline; font-size: 0.95rem; }
+.dest-option span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+@media (max-width: 600px) {
+  .dest-options { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem 1.75rem; margin-bottom: 1.25rem;
+}
+.card h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; margin-bottom: 1rem; }
+.hint { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-grid .field:last-child { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field span { font-size: 0.85rem; color: var(--text-muted); }
+.field span em { color: var(--accent); font-style: normal; }
+.field small { font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; }
+.field input, .field select, .field textarea {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.7rem 0.9rem; color: var(--text); font: inherit; outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 120px; }
+.slots { display: flex; flex-direction: column; gap: 1rem; }
+.slot {
+  border: 1px dashed rgba(50,220,118,0.35); border-radius: 12px; padding: 1rem;
+  background: rgba(16,36,34,0.4);
+}
+.slot.dragover { border-color: var(--accent); background: rgba(50,220,118,0.08); }
+.slot-header { margin-bottom: 0.6rem; }
+.slot-label { font-size: 0.85rem; font-weight: 500; }
+.slot-num { font-family: var(--font-display); color: var(--accent); margin-right: 0.35rem; }
+.slot-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.slot-drop p { color: var(--text-muted); font-size: 0.85rem; margin: 0; }
+.file-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elevated);
+  font-size: 0.85rem; cursor: pointer;
+}
+.file-btn:hover { border-color: var(--accent); color: var(--accent); }
+.file-list { width: 100%; margin-top: 0.5rem; }
+.file-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.45rem 0.6rem; background: var(--bg-elevated); border-radius: 8px;
+  font-size: 0.85rem; margin-top: 0.35rem;
+}
+.file-item .remove { color: var(--text-muted); font-size: 1.1rem; padding: 0 0.25rem; }
+.file-item .remove:hover { color: #ff6b6b; }
+.form-actions { text-align: center; margin-top: 1.5rem; }
+.form-note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
+.success-panel {
+  text-align: center; padding: 3rem 1.5rem; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.success-icon {
+  width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 50%;
+  background: rgba(50,220,118,0.15); color: var(--accent);
+  display: grid; place-items: center; font-size: 1.5rem; font-weight: 600;
+}
+.success-panel h2 { font-family: var(--font-display); margin-bottom: 0.75rem; }
+.success-panel p { color: var(--text-muted); max-width: 32em; margin: 0 auto 1rem; }
+.ref-line strong { color: var(--accent); font-family: var(--font-display); }
+
+
+/* Admin view */
+#view-admin { display: none; min-height: calc(100vh - var(--header-h)); padding: 2.5rem 0 4rem; }
+body.show-admin #view-home { display: none; }
+body.show-admin #view-upload { display: none; }
+body.show-admin #view-client { display: none; }
+body.show-admin #view-admin { display: block; }
+body.show-admin .site-footer { display: none; }
+.admin-login-card {
+  width: min(100%, 400px); margin: 2rem auto 0;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 2rem; box-shadow: var(--shadow);
+}
+.admin-login-card h1 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.35rem; }
+.admin-login-card .sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.admin-dash { display: none; }
+.admin-dash.show { display: block; }
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem;
+}
+.stat-card strong { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); }
+.stat-card span { font-size: 0.8rem; color: var(--text-muted); }
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem; margin-bottom: 1.25rem;
+}
+.panel h3 { font-size: 1rem; margin-bottom: 1rem; font-weight: 500; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; align-items: center; }
+.admin-tabs button {
+  padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted);
+  border: 1px solid transparent;
+}
+.admin-tabs button.active, .admin-tabs button:hover {
+  background: rgba(50,220,118,0.12); color: var(--accent); border-color: var(--border);
+}
+table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.admin-table th {
+  text-align: left; padding: 0.6rem 0.75rem; color: var(--text-muted); font-weight: 500;
+  border-bottom: 1px solid var(--border); font-size: 0.8rem;
+}
+table.admin-table td {
+  padding: 0.7rem 0.75rem; border-bottom: 1px solid rgba(50,220,118,0.06); vertical-align: middle;
+}
+.badge {
+  display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem;
+  background: rgba(50,220,118,0.12); color: var(--accent);
+}
+.badge.pending { background: rgba(255,193,7,0.15); color: #ffc107; }
+.table-wrap { overflow-x: auto; }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+.admin-back { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; display: inline-block; }
+.admin-back:hover { color: var(--accent); }
+.file-link { color: var(--accent); font-size: 0.85rem; }
+
+
+/* Full admin dashboard */
+.admin-layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; min-height: calc(100vh - var(--header-h) - 2rem); }
+.admin-side {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem 0.75rem; height: fit-content; position: sticky; top: calc(var(--header-h) + 1rem);
+}
+.admin-side .side-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 0 0.6rem 0.5rem; }
+.admin-side button {
+  display: block; width: 100%; text-align: left; padding: 0.55rem 0.75rem; border-radius: 8px;
+  font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.15rem;
+}
+.admin-side button:hover, .admin-side button.active {
+  background: rgba(50,220,118,0.12); color: var(--accent);
+}
+.admin-content { padding-left: 1.25rem; min-width: 0; }
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; align-items: center; }
+.admin-toolbar input[type="search"], .admin-toolbar select, .admin-toolbar input[type="text"] {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.5rem 0.85rem; color: var(--text); font: inherit; min-width: 180px;
+}
+.drawer-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200;
+  display: none; justify-content: flex-end;
+}
+.drawer-bg.open { display: flex; }
+.drawer-panel {
+  width: min(100%, 480px); background: var(--bg-elevated); height: 100%; overflow-y: auto;
+  padding: 1.5rem; border-left: 1px solid var(--border); position: relative;
+}
+.drawer-panel h2 { font-family: var(--font-display); margin-bottom: 1rem; padding-right: 2rem; font-size: 1.25rem; }
+.drawer-close { position: absolute; top: 1rem; right: 1rem; font-size: 1.4rem; color: var(--text-muted); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300;
+  display: none; place-items: center;
+}
+.modal-bg.open { display: grid; }
+.modal-box {
+  width: min(100% - 2rem, 440px); background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.5rem; max-height: 90vh; overflow-y: auto;
+}
+.modal-box h2 { font-family: var(--font-display); margin-bottom: 1rem; }
+.modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.status-select {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 0.35rem 0.5rem; font-size: 0.8rem;
+}
+.btn-danger { border: 1px solid rgba(255,107,107,0.4); color: #ff8a8a; border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+.btn-danger:hover { background: rgba(255,107,107,0.12); }
+.doc-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+}
+.field-row { margin-bottom: 0.85rem; }
+.field-row label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+.field-row input, .field-row select, .field-row textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.55rem 0.75rem; color: var(--text); font: inherit;
+}
+.empty-hint { color: var(--text-muted); font-size: 0.9rem; padding: 0.5rem 0; }
+@media (max-width: 900px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-side { position: static; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .admin-side button { width: auto; }
+  .admin-content { padding-left: 0; margin-top: 1rem; }
+}
+
+
+/* Lightbox gallery */
+.review-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.5rem;
+}
+.review-gallery button.thumb {
+  display: block; width: 100%; aspect-ratio: 1; padding: 0;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  background: var(--bg-elevated); cursor: pointer;
+}
+.review-gallery button.thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.2s;
+}
+.review-gallery button.thumb:hover img { transform: scale(1.04); }
+.review-gallery .thumb-label {
+  font-size: 0.7rem; color: var(--text-muted); padding: 0.35rem;
+  text-align: center; word-break: break-all;
+}
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.88);
+  display: none; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative;
+  max-width: min(96vw, 1100px);
+  max-height: 92vh;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+}
+.lightbox-inner img {
+  max-width: 96vw;
+  max-height: calc(92vh - 4rem);
+  width: auto; height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+}
+.lightbox-close {
+  position: fixed; top: 1rem; right: 1rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); color: #fff;
+  font-size: 1.5rem; line-height: 1;
+  display: grid; place-items: center;
+  z-index: 510;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.22); }
+.lightbox-nav {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); color: #fff;
+  font-size: 1.5rem; display: grid; place-items: center;
+  z-index: 510;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+.lightbox-prev { left: 0.75rem; }
+.lightbox-next { right: 0.75rem; }
+.lightbox-meta {
+  color: rgba(255,255,255,0.85); font-size: 0.9rem; text-align: center;
+  max-width: 90vw;
+}
+.lightbox-meta .counter { opacity: 0.7; margin-left: 0.5rem; }
+@media (max-width: 600px) {
+  .lightbox-nav { width: 40px; height: 40px; font-size: 1.25rem; }
+  .lightbox-prev { left: 0.35rem; }
+  .lightbox-next { right: 0.35rem; }
+  .review-gallery { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+}
+
+
+/* Live market ticker */
+.market-ticker {
+  margin: 0 0 1.75rem;
+  border: 2px solid rgba(50, 220, 118, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(10,26,28,0.95), rgba(16,36,34,0.9), rgba(10,26,28,0.95));
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3), inset 0 1px 0 rgba(50,220,118,0.1);
+}
+.market-ticker-label {
+  position: absolute; left: 0; top: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center;
+  padding: 0 0.9rem;
+  background: linear-gradient(90deg, #0a1a1c 70%, transparent);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); white-space: nowrap;
+}
+.market-ticker-track-wrap {
+  overflow: hidden;
+  padding: 0.7rem 0 0.7rem 6.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.market-ticker-track {
+  display: flex; width: max-content;
+  animation: ticker-scroll 45s linear infinite;
+  gap: 0;
+}
+.market-ticker:hover .market-ticker-track { animation-play-state: paused; }
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0 1.35rem;
+  font-size: 0.85rem; white-space: nowrap;
+  color: var(--text-muted);
+  border-right: 1px solid rgba(50,220,118,0.12);
+}
+.ticker-item .cat {
+  color: var(--accent); font-weight: 600; font-size: 0.75rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.ticker-item .val { color: var(--text); font-weight: 500; }
+.ticker-item .up { color: #32dc76; }
+.ticker-item .down { color: #ff8a8a; }
+.ticker-updated {
+  font-size: 0.7rem; color: var(--text-muted); text-align: right;
+  margin: 0.35rem 0.25rem 0; opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
+    background: var(--bg-elevated); flex-direction: column; padding: 1.25rem; gap: 1rem;
+    border-bottom: 1px solid var(--border); margin-left: 0;
+  }
+  .main-nav.open { display: flex; }
+  .nav-toggle { display: flex; }
+  .nav-upload { width: 100%; justify-content: center; }
+  .hiwf-step, .hiwf-step-reverse { grid-template-columns: 1fr; direction: ltr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .field:last-child { grid-column: auto; }
+  .hero { padding: 4rem 0 3.5rem; }
+  .section { padding: 3.5rem 0; }
+  .news-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logo-home">TCB FINANCIAL ADVISORY</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="#how-it-works" class="nav-home-link">How it works</a>
+        <a href="#clients" class="nav-home-link">Clients</a>
+        <a href="#faq" class="nav-home-link">FAQ</a>
+        <a href="#contact" class="btn btn-ghost btn-sm nav-home-link">Get started</a>
+        <!-- CLIENT UPLOAD – far right of top bar only -->
+        <a href="#" class="nav-upload" id="btn-open-upload" title="Client Upload">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          CLIENT UPLOAD
+        </a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===================== HOMEPAGE ===================== -->
+  <div id="view-home">
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow">Bioacoustic biodiversity monitoring</p>
+          <h1>Animals speak.<br>We listen.</h1>
+          <p class="hero-lead">Scalable sensors and AI that turn continuous sound into species detections, trends and evidence you can act on – without disturbing wildlife.</p>
+          <div class="hero-actions">
+            <a href="#clients" class="btn btn-primary">See client reviews</a>
+            <a href="#how-it-works" class="btn btn-ghost">How it works</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="clients" class="section">
+        <div class="container">
+          <p class="section-tag">Client voices</p>
+          <h2>Client Review History</h2>
+          <p class="section-lead">Submissions marked for Client Review History. They appear here only after an administrator sets status to <strong>Documents Approved</strong> or <strong>Completed</strong>.</p>
+          <div class="review-list" id="public-review-list">
+            <!-- Filled from approved submissions -->
+          </div>
+          <p id="public-empty-hint" class="section-lead small" hidden>No approved client reviews yet. After a client uploads via CLIENT UPLOAD, open Admin and set the submission to “Documents Approved”.</p>
+
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin:3rem 0 0.5rem">Public news</h3>
+          <p class="section-lead small">Submissions marked for Public News. Approved posts appear here as news cards. Click a card to open the client profile.</p>
+
+          <div class="market-ticker" id="market-ticker" aria-label="Live market topics ticker">
+            <div class="market-ticker-label">Markets</div>
+            <div class="market-ticker-track-wrap">
+              <div class="market-ticker-track" id="market-ticker-track">
+                <!-- filled by JS; duplicated for seamless loop -->
+              </div>
+            </div>
+          </div>
+          <p class="ticker-updated" id="ticker-updated">Updating market topics…</p>
+
+          <div class="news-wrap">
+            <div class="news-grid" id="public-news-grid">
+              <!-- Filled from approved client submissions as news cards -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <p class="section-tag">How it works</p>
+          <h2>From sound to action</h2>
+          <p class="section-lead">Clear insights from sound into the biodiversity on your land, and how it changes.</p>
+          <div class="hiwf">
+            <div class="hiwf-step">
+              <div class="hiwf-visual hiwf-branch">
+                <svg class="branch-svg" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="waveLine" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7c6cff" stop-opacity="0.85"/>
+                      <stop offset="55%" stop-color="#32dc76" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#32dc76" stop-opacity="0.15"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Labels -->
+                  <text x="48" y="28" fill="rgba(213,219,230,0.75)" font-size="11" font-family="Inter,sans-serif" letter-spacing="0.08em">SYNATURE MICS</text>
+                  <text x="200" y="28" fill="rgba(213,219,230,0.75)" font-size="11" font-family="Inter,sans-serif" letter-spacing="0.08em">YOUR RECORDERS</text>
+                  <text x="380" y="28" fill="rgba(213,219,230,0.75)" font-size="11" font-family="Inter,sans-serif" letter-spacing="0.08em">ARCHIVES</text>
+                  <!-- Nodes -->
+                  <circle cx="90" cy="52" r="6" fill="#32dc76"/>
+                  <circle cx="90" cy="52" r="11" stroke="#32dc76" stroke-opacity="0.35" fill="none"/>
+                  <circle cx="250" cy="52" r="6" fill="#32dc76"/>
+                  <circle cx="250" cy="52" r="11" stroke="#32dc76" stroke-opacity="0.35" fill="none"/>
+                  <circle cx="420" cy="52" r="6" fill="#32dc76"/>
+                  <circle cx="420" cy="52" r="11" stroke="#32dc76" stroke-opacity="0.35" fill="none"/>
+                  <!-- Branching paths converging then flowing down as wave -->
+                  <path d="M90 58 C 90 140, 200 160, 260 200 C 300 230, 300 260, 260 300 C 220 340, 240 380, 280 410"
+                        stroke="url(#waveLine)" stroke-width="1.4" fill="none"/>
+                  <path d="M250 58 C 250 120, 250 160, 260 200 C 290 250, 310 280, 280 320 C 250 360, 270 390, 300 415"
+                        stroke="url(#waveLine)" stroke-width="1.4" fill="none"/>
+                  <path d="M420 58 C 420 140, 320 160, 260 200 C 230 230, 240 270, 270 310 C 300 350, 290 380, 260 410"
+                        stroke="url(#waveLine)" stroke-width="1.4" fill="none"/>
+                  <!-- Soft parallel wave lines for density -->
+                  <path d="M90 58 C 100 150, 210 175, 265 210" stroke="#7c6cff" stroke-opacity="0.25" stroke-width="1" fill="none"/>
+                  <path d="M250 58 C 255 130, 255 170, 265 210" stroke="#7c6cff" stroke-opacity="0.25" stroke-width="1" fill="none"/>
+                  <path d="M420 58 C 400 150, 310 175, 265 210" stroke="#7c6cff" stroke-opacity="0.25" stroke-width="1" fill="none"/>
+                  <path d="M260 210 C 295 255, 305 295, 275 335 C 250 365, 275 395, 310 418"
+                        stroke="#32dc76" stroke-opacity="0.35" stroke-width="1" fill="none"/>
+                  <path d="M260 210 C 235 250, 245 290, 275 330 C 305 365, 285 395, 250 418"
+                        stroke="#32dc76" stroke-opacity="0.3" stroke-width="1" fill="none"/>
+                </svg>
+              </div>
+              <div class="hiwf-copy">
+                <div class="hiwf-kick"><span>01</span> Hardware</div>
+                <h3>Sound from every source</h3>
+                <p>Deploy our smart mics, or bring recordings from your own recorders and archives. It all comes together on one platform.</p>
+                <a class="hiwf-more" href="#contact">Learn more <span class="arrow">→</span></a>
+              </div>
+            </div>
+            <div class="hiwf-step hiwf-step-reverse">
+              <div class="hiwf-visual">
+                <div class="hiwf-ring"><div class="ring-core"></div><div class="ring-pulse"></div></div>
+              </div>
+              <div class="hiwf-copy">
+                <div class="hiwf-kick"><span>02</span> Intelligence</div>
+                <h3>AI hears who is calling</h3>
+                <p>Our AI turns hours of recordings into clear answers: which species called, when, and how confident we are. What used to take weeks now takes minutes.</p>
+                <a class="hiwf-more" href="#contact">Learn more <span class="arrow">→</span></a>
+              </div>
+            </div>
+            <div class="hiwf-step">
+              <div class="hiwf-visual">
+                <div class="hiwf-dashboard">
+                  <div class="dash-header"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dash-title">SynApp</span></div>
+                  <div class="dash-body">
+                    <div class="dash-chart">
+                      <div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div>
+                      <div class="bar" style="height:40%"></div><div class="bar" style="height:75%"></div>
+                      <div class="bar" style="height:60%"></div><div class="bar accent" style="height:100%"></div>
+                    </div>
+                    <div class="dash-map">
+                      <span class="map-dot"></span><span class="map-dot"></span><span class="map-dot"></span><span class="map-dot"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="hiwf-copy">
+                <div class="hiwf-kick"><span>03</span> Monitor</div>
+                <h3>Insight in the SynApp dashboard</h3>
+                <p>See detections, trends and ecosystem health in one clear dashboard, with maps of your sites. Verify results and export reports.</p>
+                <a class="hiwf-more" href="#contact">Learn more <span class="arrow">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container narrow">
+          <p class="section-tag">FAQ</p>
+          <h2>Common questions</h2>
+          <div class="faq-list">
+            <details><summary>What does TCB FINANCIAL ADVISORY do?</summary><p>TCB FINANCIAL ADVISORY is a bioacoustics platform for continuous monitoring. Sensors record the soundscape day and night, and our AI turns those recordings into species detections, trends and reports.</p></details>
+            <details><summary>Do we have to use your recorders?</summary><p>No. We also analyse recordings made by others. Bring audio from your own devices or archives.</p></details>
+            <details><summary>Can you run the whole project for us?</summary><p>Yes. Full service covers study design, sensor placement, analysis and the final report.</p></details>
+            <details><summary>Which species can you recognise?</summary><p>Birds, bats, insects, amphibians and mammals — more than 15,000 species.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section cta-section">
+        <div class="container narrow center">
+          <h2>Ready to listen at scale?</h2>
+          <p style="color:var(--text-muted);margin:0.75rem 0 1.5rem">Tell us about your sites and what you need to measure.</p>
+          <a href="mailto:hello@synature.ai" class="btn btn-primary">Contact the team</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><strong>TCB FINANCIAL ADVISORY</strong><p>Animals speak. We listen.</p></div>
+        <div class="footer-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#clients">Clients</a>
+          <a href="#faq">FAQ</a>
+          <a href="#" id="btn-open-admin">Admin</a>
+        </div>
+        <p class="copyright">© 2026 TCB FINANCIAL ADVISORY</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== CLIENT PROFILE DETAILS ===================== -->
+  <div id="view-client">
+    <div class="client-page">
+      <div class="container narrow">
+        <a href="#clients" class="back" id="btn-back-clients">← Back to Clients</a>
+        <div id="client-detail-root">
+          <p class="empty-hint">Loading client…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CLIENT PORTAL (account required) ===================== -->
+  <div id="view-upload">
+    <div class="upload-page">
+      <div class="container narrow">
+        <div class="upload-top">
+          <a href="#" class="back" id="btn-back-home">← Back to website</a>
+        </div>
+
+        <!-- Auth: login / register -->
+        <div id="user-auth" hidden>
+          <div class="upload-intro">
+            <p class="section-tag">Client portal</p>
+            <h1>Sign in to continue</h1>
+            <p class="lead">Create a free account or sign in to upload documents and manage your submissions on your dashboard.</p>
+          </div>
+          <div class="user-auth-tabs">
+            <button type="button" class="active" data-auth-tab="login">Sign in</button>
+            <button type="button" data-auth-tab="register">Create account</button>
+          </div>
+
+          <form id="user-login-form" class="card" novalidate>
+            <h2>Sign in</h2>
+            <label class="field"><span>Email <em>*</em></span>
+              <input type="email" name="email" required placeholder="you@company.com" autocomplete="username"></label>
+            <label class="field"><span>Password <em>*</em></span>
+              <input type="password" name="password" required placeholder="Your password" autocomplete="current-password"></label>
+            <p class="auth-error" id="login-error"></p>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.75rem">Sign in</button>
+          </form>
+
+          <form id="user-register-form" class="card" hidden novalidate>
+            <h2>Create account</h2>
+            <div class="form-grid">
+              <label class="field"><span>Full name <em>*</em></span>
+                <input type="text" name="full_name" required placeholder="Your full legal name"></label>
+              <label class="field"><span>Email <em>*</em></span>
+                <input type="email" name="email" required placeholder="you@company.com" autocomplete="email"></label>
+              <label class="field"><span>Password <em>*</em></span>
+                <input type="password" name="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"></label>
+              <label class="field"><span>Confirm password <em>*</em></span>
+                <input type="password" name="password2" required minlength="8" placeholder="Repeat password" autocomplete="new-password"></label>
+              <label class="field"><span>Country</span>
+                <select name="country_code" id="reg_country_select"></select>
+                <input type="hidden" name="country" id="reg_country_name"></label>
+            </div>
+            <p class="auth-error" id="register-error"></p>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.75rem">Create account</button>
+            <p class="form-note">Your email is private and never shown on the public site.</p>
+          </form>
+        </div>
+
+        <!-- Logged-in portal -->
+        <div id="user-portal" hidden>
+          <div class="user-portal-bar">
+            <div class="who">Signed in as <strong id="user-portal-name">—</strong></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-user-logout">Log out</button>
+          </div>
+          <div class="user-portal-nav">
+            <button type="button" class="active" data-user-panel="dash">Dashboard</button>
+            <button type="button" data-user-panel="upload">Upload documents</button>
+            <button type="button" data-user-panel="activity">My activity</button>
+            <button type="button" data-user-panel="account">Account</button>
+          </div>
+
+          <!-- Dashboard -->
+          <div id="panel-dash" class="user-panel active">
+            <div class="upload-intro">
+              <p class="section-tag">Your dashboard</p>
+              <h1 id="dash-greeting">Welcome</h1>
+              <p class="lead">Review your account, submissions, and document activity in one place.</p>
+            </div>
+            <div class="client-stat-grid" id="user-dash-stats">
+              <div class="client-stat-card"><strong id="ud-subs">0</strong><span>Submissions</span></div>
+              <div class="client-stat-card"><strong id="ud-pending">0</strong><span>Pending review</span></div>
+              <div class="client-stat-card"><strong id="ud-approved">0</strong><span>Approved</span></div>
+              <div class="client-stat-card"><strong id="ud-docs">0</strong><span>Documents</span></div>
+            </div>
+            <div class="card">
+              <h2>Account overview</h2>
+              <dl class="client-info-list" id="user-dash-info"></dl>
+            </div>
+            <div class="card">
+              <h2>Recent submissions</h2>
+              <div id="user-dash-recent"></div>
+            </div>
+            <div style="margin-top:1rem">
+              <button type="button" class="btn btn-primary" id="btn-go-upload">Upload documents</button>
+            </div>
+          </div>
+
+          <!-- Upload -->
+          <div id="panel-upload" class="user-panel">
+            <div class="upload-intro">
+              <p class="section-tag">Upload</p>
+              <h1>Document upload</h1>
+              <p class="lead">Submit up to three document packages. Your account details are filled in automatically.</p>
+            </div>
+            <form id="upload-form" novalidate>
+              <section class="card">
+                <h2>Client information</h2>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Full name <em>*</em></span>
+                    <input type="text" name="full_name" required placeholder="Your full legal name" readonly>
+                  </label>
+                  <label class="field">
+                    <span>Email address <em>*</em></span>
+                    <input type="email" name="email" required placeholder="you@company.com" readonly>
+                    <small>Never shown publicly · from your account</small>
+                  </label>
+                  <label class="field">
+                    <span>Country</span>
+                    <select name="country_code" id="country_select"></select>
+                    <input type="hidden" name="country" id="country_name">
+                  </label>
+                </div>
+              </section>
+              <section class="card">
+                <h2>Document uploads</h2>
+                <p class="hint">PDF, images, Word, Excel or text. Max 8 MB per file.</p>
+                <div id="slots" class="slots"></div>
+              </section>
+              <section class="card">
+                <h2>Where should this be published?</h2>
+                <p class="hint">Choose one destination. After admin approval, it appears only on that page.</p>
+                <div class="dest-options">
+                  <label class="dest-option">
+                    <div><input type="radio" name="post_target" value="review" checked required>
+                    <strong>Client Review History</strong></div>
+                    <span>Post as a client review with your name, documents, and comments on the Client Review History page.</span>
+                  </label>
+                  <label class="dest-option">
+                    <div><input type="radio" name="post_target" value="news" required>
+                    <strong>Public News</strong></div>
+                    <span>Post as a public news update on the Public News page (headline-style card).</span>
+                  </label>
+                </div>
+              </section>
+              <section class="card">
+                <h2>Additional information / Review</h2>
+                <label class="field">
+                  <textarea name="additional_info" rows="6" placeholder="Comments, explanations, special instructions, or news text…"></textarea>
+                </label>
+              </section>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Submit documents</button>
+                <p class="form-note">By submitting you confirm the information is accurate.</p>
+              </div>
+            </form>
+            <div id="success-panel" class="success-panel" hidden>
+              <div class="success-icon">✓</div>
+              <h2>Submission received</h2>
+              <p>Your documents have been submitted successfully. Our team will review your submission and contact you if additional information is required.</p>
+              <p class="ref-line">Reference: <strong id="success-ref">SYN-PREVIEW</strong></p>
+              <button type="button" class="btn btn-primary" id="btn-success-dash">Go to dashboard</button>
+              <a href="#" class="btn btn-ghost" id="btn-success-home" style="margin-left:0.5rem">Return to website</a>
+            </div>
+          </div>
+
+          <!-- Activity -->
+          <div id="panel-activity" class="user-panel">
+            <div class="upload-intro">
+              <p class="section-tag">Activity</p>
+              <h1>My submissions</h1>
+              <p class="lead">Status and history of everything you have submitted.</p>
+            </div>
+            <div class="card"><div id="user-activity-list"></div></div>
+          </div>
+
+          <!-- Account -->
+          <div id="panel-account" class="user-panel">
+            <div class="upload-intro">
+              <p class="section-tag">Account</p>
+              <h1>Account settings</h1>
+              <p class="lead">Update your profile details. Email cannot be changed.</p>
+            </div>
+            <form id="user-account-form" class="card" novalidate>
+              <div class="form-grid">
+                <label class="field"><span>Full name <em>*</em></span>
+                  <input type="text" name="full_name" id="acc-name" required></label>
+                <label class="field"><span>Email</span>
+                  <input type="email" id="acc-email" readonly>
+                  <small>Cannot be changed</small></label>
+                <label class="field"><span>Country</span>
+                  <select name="country_code" id="acc_country_select"></select>
+                  <input type="hidden" name="country" id="acc_country_name"></label>
+              </div>
+              <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0">
+              <h2 style="font-size:1rem;margin-bottom:0.75rem">Change password</h2>
+              <div class="form-grid">
+                <label class="field"><span>Current password</span>
+                  <input type="password" id="acc-pw-current" autocomplete="current-password"></label>
+                <label class="field"><span>New password</span>
+                  <input type="password" id="acc-pw-new" minlength="8" autocomplete="new-password"></label>
+              </div>
+              <p class="auth-error" id="account-msg"></p>
+              <button type="submit" class="btn btn-primary" style="margin-top:0.75rem">Save account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ===================== ADMIN – FULL CRUD DASHBOARD ===================== -->
+  <div id="view-admin">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:3rem">
+      <a href="#" class="admin-back" id="btn-admin-home">← Back to website</a>
+
+      <!-- Login -->
+      <div id="admin-login-wrap">
+        <div class="admin-login-card">
+          <h1>Administrator</h1>
+          <p class="sub">Authorized access only. Manage clients, documents and submissions.</p>
+          <form id="admin-login-form">
+            <label class="field"><span>Email</span>
+              <input type="email" name="email" required value="admin@synature.ai" autocomplete="username"></label>
+            <label class="field"><span>Password</span>
+              <input type="password" name="password" required value="SynatureAdmin2026!" autocomplete="current-password"></label>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin:0.4rem 0 0.85rem">
+              Default: admin@synature.ai / SynatureAdmin2026!
+            </p>
+            <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+          </form>
+          <p style="margin-top:1rem;text-align:center">
+            <a href="#" id="btn-forgot" style="font-size:0.85rem;color:var(--accent)">Forgot password?</a>
+          </p>
+          <div id="forgot-box" hidden style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem">Enter your admin email. In production this sends a reset link. For this preview, the password is shown after verification.</p>
+            <label class="field"><span>Admin email</span>
+              <input type="email" id="forgot-email" placeholder="admin@synature.ai"></label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-forgot-submit" style="margin-top:0.5rem">Recover access</button>
+            <p id="forgot-result" style="font-size:0.85rem;margin-top:0.75rem;color:var(--accent)"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="admin-dash" class="admin-dash">
+        <div class="admin-layout">
+          <aside class="admin-side">
+            <div class="side-title">Navigation</div>
+            <button type="button" data-nav="overview" class="active">Dashboard Overview</button>
+            <button type="button" data-nav="clients">All Clients</button>
+            <button type="button" data-nav="profiles">Client Profiles</button>
+            <button type="button" data-nav="documents">Document Management</button>
+            <button type="button" data-nav="submissions">Client Submissions</button>
+            <button type="button" data-nav="pending">Pending Reviews</button>
+            <button type="button" data-nav="approved">Approved Documents</button>
+            <button type="button" data-nav="completed">Completed Submissions</button>
+            <button type="button" data-nav="deleted">Deleted / Recovery</button>
+            <button type="button" data-nav="activity">Activity Logs</button>
+            <button type="button" data-nav="settings">Administrator Settings</button>
+            <button type="button" id="admin-logout" style="margin-top:0.75rem;color:#ff8a8a">Log out</button>
+          </aside>
+
+          <div class="admin-content">
+            <h2 id="admin-page-title" style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:1rem">Dashboard Overview</h2>
+
+            <!-- Overview -->
+            <div id="nav-overview" class="admin-panel active">
+              <div class="stat-grid">
+                <div class="stat-card"><strong id="st-clients">0</strong><span>Clients</span></div>
+                <div class="stat-card"><strong id="st-subs">0</strong><span>Submissions</span></div>
+                <div class="stat-card"><strong id="st-pending">0</strong><span>Pending</span></div>
+                <div class="stat-card"><strong id="st-files">0</strong><span>Documents</span></div>
+                <div class="stat-card"><strong id="st-completed">0</strong><span>Completed</span></div>
+                <div class="stat-card"><strong id="st-deleted">0</strong><span>Deleted</span></div>
+              </div>
+              <div class="panel"><h3>Recent activity</h3><div id="overview-activity"></div></div>
+              <div class="panel"><h3>Recent submissions</h3><div id="overview-subs"></div></div>
+            </div>
+
+            <!-- Clients -->
+            <div id="nav-clients" class="admin-panel" hidden>
+              <div class="admin-toolbar">
+                <input type="search" id="client-search" placeholder="Search name, email, country…">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-new-client">+ New client</button>
+              </div>
+              <div class="panel"><div id="clients-table"></div></div>
+            </div>
+
+            <!-- Profiles (same data, open detail focus) -->
+            <div id="nav-profiles" class="admin-panel" hidden>
+              <p class="empty-hint">Open a client from All Clients, or create one. Profiles include name, email, country, status, dates and upload history.</p>
+              <div class="panel"><div id="profiles-table"></div></div>
+            </div>
+
+            <!-- Documents -->
+            <div id="nav-documents" class="admin-panel" hidden>
+              <div class="admin-toolbar">
+                <input type="search" id="doc-search" placeholder="Search file or client…">
+              </div>
+              <div class="panel"><div id="docs-table"></div></div>
+            </div>
+
+            <!-- Submissions -->
+            <div id="nav-submissions" class="admin-panel" hidden>
+              <div class="admin-toolbar">
+                <select id="sub-status-filter">
+                  <option value="">All statuses</option>
+                  <option value="pending_review">Pending Review</option>
+                  <option value="under_review">Under Review</option>
+                  <option value="documents_approved">Documents Approved</option>
+                  <option value="additional_info_required">Additional Information Required</option>
+                  <option value="completed">Completed</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="panel"><div id="subs-table"></div></div>
+            </div>
+
+            <div id="nav-pending" class="admin-panel" hidden>
+              <div class="panel"><div id="pending-table"></div></div>
+            </div>
+            <div id="nav-approved" class="admin-panel" hidden>
+              <div class="panel"><div id="approved-table"></div></div>
+            </div>
+            <div id="nav-completed" class="admin-panel" hidden>
+              <div class="panel"><div id="completed-table"></div></div>
+            </div>
+            <div id="nav-deleted" class="admin-panel" hidden>
+              <p class="empty-hint">Soft-deleted clients and documents can be restored here.</p>
+              <div class="panel"><h3>Deleted clients</h3><div id="deleted-clients"></div></div>
+              <div class="panel"><h3>Deleted documents</h3><div id="deleted-docs"></div></div>
+            </div>
+            <div id="nav-activity" class="admin-panel" hidden>
+              <div class="panel"><div id="activity-table"></div></div>
+            </div>
+            <div id="nav-settings" class="admin-panel" hidden>
+              <div class="panel">
+                <h3>Administrator Settings</h3>
+                <p class="empty-hint">Signed in as <strong id="settings-email">admin@synature.ai</strong> · Role: superadmin</p>
+                <label class="field-row"><label>Display name</label><input type="text" id="settings-name" value="Site Administrator"></label>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-settings">Save settings</button>
+                <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0">
+                <h3 style="margin-bottom:0.5rem">Change password</h3>
+                <label class="field-row"><label>Current password</label><input type="password" id="pw-current"></label>
+                <label class="field-row"><label>New password</label><input type="password" id="pw-new"></label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-change-pw">Update password</button>
+                <p id="settings-msg" style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent)"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer: client / submission detail -->
+  <div class="drawer-bg" id="drawer">
+    <div class="drawer-panel">
+      <button type="button" class="drawer-close" id="drawer-close">×</button>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: new/edit client, edit doc, etc. -->
+  <div class="modal-bg" id="modal">
+    <div class="modal-box" id="modal-body"></div>
+  </div>
+
+
+  <!-- Image lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lb-next" aria-label="Next">›</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="Preview">
+      <div class="lightbox-meta"><span id="lb-title"></span><span class="counter" id="lb-counter"></span></div>
+    </div>
+  </div>
+
+  <script>
+    // SYNATURE_JS_VERSION=2026-12-02-f-editable-review-text
+    // Safe storage: works when localStorage/sessionStorage are blocked (e.g. sandboxed preview)
+    const __mem = { local: {}, session: {} };
+    function storageAvailable(type) {
+      try {
+        const s = type === "session" ? window.sessionStorage : window.localStorage;
+        const k = "__syn_test__";
+        s.setItem(k, "1"); s.removeItem(k);
+        return true;
+      } catch (e) { return false; }
+    }
+    const HAS_LOCAL = storageAvailable("local");
+    const HAS_SESSION = storageAvailable("session");
+    const store = {
+      localGet(k) {
+        try { if (HAS_LOCAL) return localStorage.getItem(k); } catch (e) {}
+        return __mem.local[k] ?? null;
+      },
+      localSet(k, v) {
+        try { if (HAS_LOCAL) { localStorage.setItem(k, v); return; } } catch (e) {}
+        __mem.local[k] = String(v);
+      },
+      sessionGet(k) {
+        try { if (HAS_SESSION) return sessionStorage.getItem(k); } catch (e) {}
+        return __mem.session[k] ?? null;
+      },
+      sessionSet(k, v) {
+        try { if (HAS_SESSION) { sessionStorage.setItem(k, v); return; } } catch (e) {}
+        __mem.session[k] = String(v);
+      },
+      sessionDel(k) {
+        try { if (HAS_SESSION) { sessionStorage.removeItem(k); return; } } catch (e) {}
+        delete __mem.session[k];
+      }
+    };
+
+    // ========== API BRIDGE (server-backed shared data) ==========
+    const API_BASE = "/api";
+    function getToken() { return store.localGet("syn_jwt") || store.sessionGet("syn_jwt") || ""; }
+    function setToken(t) {
+      if (t) { store.localSet("syn_jwt", t); store.sessionSet("syn_jwt", t); }
+      else { store.localSet("syn_jwt", ""); store.sessionDel("syn_jwt"); }
+    }
+    function apiHeaders(json = true) {
+      const h = {};
+      if (json) h["Content-Type"] = "application/json";
+      const t = getToken();
+      if (t) h["Authorization"] = "Bearer " + t;
+      return h;
+    }
+    async function api(path, opts = {}) {
+      const res = await fetch(API_BASE + path, {
+        ...opts,
+        headers: { ...apiHeaders(!(opts.body instanceof FormData)), ...(opts.headers || {}) }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || res.statusText || "Request failed");
+      return data;
+    }
+    // Visitor session for likes/views
+    function getVisitorSessionId() {
+      let sid = store.sessionGet("syn_visitor_sid");
+      if (!sid) {
+        sid = "vs-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        store.sessionSet("syn_visitor_sid", sid);
+      }
+      return sid;
+    }
+
+    // ========== DATA (localStorage as offline DB + API sync) ==========
+    const DB = {
+      key: "syn_admin_db_v1",
+      load() {
+        const raw = store.localGet(this.key);
+        let data;
+        if (raw) {
+          data = JSON.parse(raw);
+        } else {
+          data = {
+            clients: [],
+            submissions: [],
+            documents: [],
+            activity: [],
+            users: [],
+            settings: { email: "admin@synature.ai", password: "SynatureAdmin2026!", name: "Site Administrator", role: "superadmin" }
+          };
+          const old = JSON.parse(store.localGet("syn_submissions") || "[]");
+          old.forEach(s => this._ingestLegacy(data, s));
+          store.localSet(this.key, JSON.stringify(data));
+        }
+        if (!Array.isArray(data.users)) data.users = [];
+        return data;
+      },
+      save(data) { store.localSet(this.key, JSON.stringify(data)); },
+      _ingestLegacy(data, s) {
+        let c = data.clients.find(x => x.email === s.email && !x.deleted);
+        if (!c) {
+          c = { id: uid(), full_name: s.full_name, email: s.email, country: s.country || "", country_code: s.country_code || "", status: "active", created_at: s.submitted_at, updated_at: s.submitted_at, deleted: false, notes: "" };
+          data.clients.push(c);
+        }
+        const sub = { id: uid(), reference: s.reference, client_id: c.id, additional_info: s.additional_info || "", status: s.status || "pending_review", post_target: s.post_target === "news" ? "news" : "review", submitted_at: s.submitted_at, updated_at: s.submitted_at, admin_notes: "", approved_at: s.approved_at || null, deleted: false, view_count: s.view_count || 0 };
+        data.submissions.push(sub);
+        (s.files || []).forEach(f => {
+          data.documents.push({
+            id: uid(), client_id: c.id, submission_id: sub.id, slot: f.slot || 1,
+            name: f.name, size: f.size || 0, type: f.type || "", title: f.name, description: "", admin_notes: "",
+            uploaded_at: s.submitted_at, updated_at: s.submitted_at, deleted: false,
+            dataUrl: f.dataUrl || null
+          });
+        });
+      }
+    };
+    function uid() { return "id-" + Math.random().toString(36).slice(2, 11) + Date.now().toString(36); }
+    function now() { return new Date().toISOString(); }
+    function log(action, entity_type, entity_id, details) {
+      const data = DB.load();
+      data.activity.unshift({ id: uid(), action, entity_type, entity_id, details: details || "", at: now(), admin: data.settings.email });
+      data.activity = data.activity.slice(0, 200);
+      DB.save(data);
+    }
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function fmt(iso) {
+      if (!iso) return "—";
+      try { return new Date(iso).toLocaleString(); } catch(_) { return iso; }
+    }
+    /** Format ISO date as dd/mm/yyyy */
+    function fmtDateDMY(iso) {
+      if (!iso) return "";
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        return `${dd}/${mm}/${yyyy}`;
+      } catch (_) { return ""; }
+    }
+    /** Parse dd/mm/yyyy (or d/m/yyyy) into ISO date string (UTC noon to avoid TZ shift), or null */
+    function parseDMY(str) {
+      if (!str || typeof str !== "string") return null;
+      const m = str.trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+      if (!m) return null;
+      const day = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10);
+      const year = parseInt(m[3], 10);
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const d = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+      if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
+      return d.toISOString();
+    }
+    /** Today's date as dd/mm/yyyy */
+    function todayDMY() {
+      return fmtDateDMY(new Date().toISOString());
+    }
+    const STATUS_LABEL = {
+      pending_review: "Pending Review",
+      under_review: "Under Review",
+      documents_approved: "Documents Approved",
+      additional_info_required: "Additional Information Required",
+      completed: "Completed",
+      rejected: "Rejected"
+    };
+    const APPROVED_STATUSES = new Set(["documents_approved", "completed"]);
+
+    // ========== PUBLIC: show approved submissions on homepage ==========
+    const PUBLIC_STATUSES = new Set(["documents_approved", "completed"]);
+    const FLAG = { CH:"🇨🇭", EC:"🇪🇨", UG:"🇺🇬", US:"🇺🇸", GB:"🇬🇧", DE:"🇩🇪", FR:"🇫🇷", NG:"🇳🇬", GH:"🇬🇭", ZA:"🇿🇦", KE:"🇰🇪", AU:"🇦🇺", CA:"🇨🇦", IN:"🇮🇳", NL:"🇳🇱" };
+
+    
+    // ========== LIGHTBOX ==========
+    window.__galleries = window.__galleries || {};
+    let lbItems = [];
+    let lbIndex = 0;
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbTitle = document.getElementById("lb-title");
+    const lbCounter = document.getElementById("lb-counter");
+
+    // Unique visitor session helpers (getVisitorSessionId defined in API bridge)
+    function getSessionViewedSet() {
+      try {
+        const raw = store.sessionGet("syn_viewed_subs");
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+    function markSessionViewed(submissionId) {
+      const set = getSessionViewedSet();
+      set.add(submissionId);
+      store.sessionSet("syn_viewed_subs", JSON.stringify([...set]));
+    }
+
+    function recordPublicView(submissionId) {
+      if (!submissionId || String(submissionId).startsWith("admin-")) return;
+      // Only count once per visitor session per submission
+      const viewed = getSessionViewedSet();
+      if (viewed.has(submissionId)) return;
+      getVisitorSessionId(); // ensure session exists
+      markSessionViewed(submissionId);
+
+      const data = DB.load();
+      const sub = data.submissions.find(x => x.id === submissionId && !x.deleted);
+      if (!sub) return;
+      sub.view_count = (sub.view_count || 0) + 1;
+      sub.updated_at = now();
+      DB.save(data);
+      // Update visible count on the review card without full re-render
+      const card = document.querySelector(`.review-card[data-sub-id="${submissionId}"] .review-views`);
+      if (card) {
+        const label = card.textContent.includes("·")
+          ? card.textContent.split("·").slice(1).join("·").trim()
+          : "";
+        card.textContent = "👁 " + sub.view_count + " Review Views" + (label ? " · " + label : "");
+      }
+    }
+
+    // Reactions: like only (toggle once per visitor session); admin can set count
+    const REACT_TYPES = ["like"];
+    const REACT_LABEL = { like: "Like" };
+    const REACT_ICON = { like: "👍" };
+
+    function ensureReactions(sub) {
+      if (!sub.reactions || typeof sub.reactions !== "object") {
+        sub.reactions = { like: 0 };
+      }
+      REACT_TYPES.forEach(t => {
+        if (typeof sub.reactions[t] !== "number" || sub.reactions[t] < 0) sub.reactions[t] = 0;
+      });
+      // Drop legacy love/star keys from display path
+      if ("love" in sub.reactions) delete sub.reactions.love;
+      if ("star" in sub.reactions) delete sub.reactions.star;
+      return sub.reactions;
+    }
+    function getSessionReactions() {
+      try {
+        const raw = store.sessionGet("syn_reactions");
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) { return {}; }
+    }
+    function setSessionReactions(map) {
+      store.sessionSet("syn_reactions", JSON.stringify(map));
+    }
+    function sessionReacted(submissionId, type) {
+      const map = getSessionReactions();
+      return !!(map[submissionId] && map[submissionId][type]);
+    }
+    function toggleSessionReaction(submissionId, type) {
+      const map = getSessionReactions();
+      if (!map[submissionId]) map[submissionId] = {};
+      const was = !!map[submissionId][type];
+      map[submissionId][type] = !was;
+      setSessionReactions(map);
+      return !was; // true if now active
+    }
+    function reactionButtonsHtml(sub) {
+      const r = ensureReactions(sub);
+      return `<div class="news-reactions" data-react-sub="${esc(sub.id)}">
+        ${REACT_TYPES.map(t => {
+          const active = sessionReacted(sub.id, t) ? " active" : "";
+          return `<button type="button" class="react-btn${active}" data-react="${t}" data-sub="${esc(sub.id)}" aria-pressed="${sessionReacted(sub.id, t) ? "true" : "false"}" title="${REACT_LABEL[t]}">
+            <span aria-hidden="true">${REACT_ICON[t]}</span>
+            <span class="label">${REACT_LABEL[t]}</span>
+            <span class="count">${r[t] || 0}</span>
+          </button>`;
+        }).join("")}
+      </div>`;
+    }
+    function toggleReaction(submissionId, type) {
+      if (!REACT_TYPES.includes(type)) return;
+      const data = DB.load();
+      const sub = data.submissions.find(x => x.id === submissionId && !x.deleted);
+      if (!sub) return;
+      const r = ensureReactions(sub);
+      const nowActive = toggleSessionReaction(submissionId, type);
+      r[type] = Math.max(0, (r[type] || 0) + (nowActive ? 1 : -1));
+      sub.updated_at = now();
+      DB.save(data);
+      // Update buttons in place
+      const wrap = document.querySelector(`.news-reactions[data-react-sub="${submissionId}"]`);
+      if (!wrap) return;
+      const btn = wrap.querySelector(`[data-react="${type}"]`);
+      if (btn) {
+        btn.classList.toggle("active", nowActive);
+        btn.setAttribute("aria-pressed", nowActive ? "true" : "false");
+        const countEl = btn.querySelector(".count");
+        if (countEl) countEl.textContent = String(r[type] || 0);
+      }
+    }
+    document.body.addEventListener("click", e => {
+      const btn = e.target.closest(".react-btn[data-react]");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggleReaction(btn.dataset.sub, btn.dataset.react);
+    });
+
+    function openLightbox(items, index, submissionId) {
+      if (!items || !items.length) return;
+      lbItems = items;
+      lbIndex = Math.max(0, Math.min(index || 0, items.length - 1));
+      showLbSlide();
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (submissionId) recordPublicView(submissionId);
+    }
+    function closeLightbox() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      lbImg.removeAttribute("src");
+    }
+    function showLbSlide() {
+      const item = lbItems[lbIndex];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.title || "Image";
+      lbTitle.textContent = item.title || "";
+      lbCounter.textContent = lbItems.length > 1 ? (lbIndex + 1) + " / " + lbItems.length : "";
+      document.getElementById("lb-prev").style.visibility = lbItems.length > 1 ? "visible" : "hidden";
+      document.getElementById("lb-next").style.visibility = lbItems.length > 1 ? "visible" : "hidden";
+    }
+    function lbPrev() {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+      showLbSlide();
+    }
+    function lbNext() {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex + 1) % lbItems.length;
+      showLbSlide();
+    }
+    document.getElementById("lb-close").onclick = closeLightbox;
+    document.getElementById("lb-prev").onclick = lbPrev;
+    document.getElementById("lb-next").onclick = lbNext;
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lbPrev();
+      if (e.key === "ArrowRight") lbNext();
+    });
+    document.body.addEventListener("click", e => {
+      const thumb = e.target.closest("[data-gallery]");
+      if (!thumb) return;
+      const gid = thumb.dataset.gallery;
+      const idx = parseInt(thumb.dataset.index || "0", 10);
+      const items = (window.__galleries && window.__galleries[gid]) || [];
+      // Count views only for public (non-admin) galleries
+      const subId = gid && !String(gid).startsWith("admin-") ? gid : null;
+      openLightbox(items, idx, subId);
+    });
+
+    function submissionTarget(s) {
+      // "review" → Client Review History; "news" → Public News
+      // Legacy submissions without post_target default to review
+      return s && s.post_target === "news" ? "news" : "review";
+    }
+
+    async function renderPublicReviewsFromApi() {
+      const grid = document.getElementById("public-news-grid");
+      const list = document.getElementById("public-review-list");
+      const empty = document.getElementById("public-empty-hint");
+      if (!grid || !list) return false;
+      try {
+        const [newsRes, revRes] = await Promise.all([
+          fetch(API_BASE + "/public/news").then(r => r.json()),
+          fetch(API_BASE + "/public/reviews").then(r => r.json())
+        ]);
+        const forNews = newsRes.news || [];
+        const forReviews = revRes.reviews || [];
+
+        const newsHtml = forNews.map(s => {
+          const c = s.client || {};
+          const flag = FLAG[c.country_code] || "🌍";
+          const body = (s.additional_info || "").trim() || "Documents reviewed and approved by the TCB FINANCIAL ADVISORY team.";
+          const title = body.length > 80 ? body.slice(0, 77) + "…" : body;
+          const date = fmtDateDMY(s.approved_at || s.submitted_at) || "";
+          const views = s.view_count || 0;
+          const imgs = (s.documents || []).filter(d =>
+            d.dataUrl && ((d.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name || ""))
+          );
+          window.__galleries = window.__galleries || {};
+          window.__galleries[s.id] = imgs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+          const gallery = imgs.length ? `<div class="news-gallery">${imgs.map((d, i) =>
+            `<button type="button" class="thumb" data-gallery="${esc(s.id)}" data-index="${i}" title="View ${esc(d.title || d.name)}">
+              <img src="${d.dataUrl}" alt="${esc(d.title || d.name)}" loading="lazy">
+            </button>`
+          ).join("")}</div>` : "";
+          const subForReact = { id: s.id, reactions: { like: s.likes || 0 } };
+          return `<article class="news-card" data-news-client="${esc(c.id || "")}">
+            <div class="news-label">Public news</div>
+            <h3 class="news-title news-open-profile" data-open-client-profile="${esc(c.id || "")}" title="View ${esc(c.full_name || "")}'s profile">${esc(title)}</h3>
+            <p class="news-excerpt news-open-profile" data-open-client-profile="${esc(c.id || "")}">${esc(body)}</p>
+            ${gallery}
+            ${reactionButtonsHtml(subForReact)}
+            <div class="news-meta news-open-profile" data-open-client-profile="${esc(c.id || "")}">
+              <span>${esc(c.full_name || "")}</span>
+              <span>${flag} ${esc(c.country || c.country_code || "")}</span>
+              <span>📅 ${esc(date)}</span>
+              <span>👁 ${views}</span>
+            </div>
+          </article>`;
+        }).join("");
+
+        grid.innerHTML = newsHtml || `<p class="empty-hint">No public news posts yet.</p>`;
+
+        list.innerHTML = forReviews.map(s => {
+          const c = s.client || {};
+          const flag = FLAG[c.country_code] || "🌍";
+          const body = (s.additional_info || "").trim() || "Documents reviewed and approved by the TCB FINANCIAL ADVISORY team.";
+          const views = s.view_count || 0;
+          const imgs = (s.documents || []).filter(d =>
+            d.dataUrl && ((d.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name || ""))
+          );
+          window.__galleries = window.__galleries || {};
+          window.__galleries[s.id] = imgs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+          const gallery = imgs.length ? `<div class="review-gallery">${imgs.map((d, i) =>
+            `<button type="button" class="thumb" data-gallery="${esc(s.id)}" data-index="${i}" title="${esc(d.title || d.name)}">
+              <img src="${d.dataUrl}" alt="${esc(d.title || d.name)}" loading="lazy">
+            </button>`
+          ).join("")}</div>` : "";
+          const approvedLabel = s.approved_at
+            ? `Approved ${esc(fmtDateDMY(s.approved_at))}`
+            : (STATUS_LABEL[s.status] || s.status);
+          return `<article class="review-card" data-sub-id="${esc(s.id)}">
+            <div class="review-header">
+              <div class="review-avatar">👤</div>
+              <div>
+                <a href="#client/${esc(c.id || "")}" class="review-author-link" data-open-client-profile="${esc(c.id || "")}" title="View client profile">${esc(c.full_name || "")}</a>
+                <div class="review-meta">
+                  <span>${flag} ${esc(c.country || "")}</span>
+                  <span>📅 Submitted ${esc(fmtDateDMY(s.submitted_at) || "")}</span>
+                  ${s.approved_at ? `<span>✓ Approved ${esc(fmtDateDMY(s.approved_at))}</span>` : ""}
+                  <span><code>${esc(s.reference)}</code></span>
+                </div>
+              </div>
+            </div>
+            <div class="review-body">${esc(body)}</div>
+            ${gallery}
+            <div class="review-views">👁 ${views} Review Views · ${esc(approvedLabel)}</div>
+          </article>`;
+        }).join("");
+
+        if (empty) empty.hidden = forReviews.length > 0;
+        if (!forReviews.length) list.innerHTML = "";
+        return true;
+      } catch (e) {
+        console.warn("API public load failed, falling back to localStorage", e);
+        return false;
+      }
+    }
+
+    function renderPublicReviews() {
+      // Prefer server data so all visitors share Public News
+      renderPublicReviewsFromApi().then(ok => {
+        if (ok) return;
+        renderPublicReviewsLocal();
+      });
+    }
+
+    function renderPublicReviewsLocal() {
+      const grid = document.getElementById("public-news-grid");
+      const list = document.getElementById("public-review-list");
+      const empty = document.getElementById("public-empty-hint");
+      if (!grid || !list) return;
+      const data = DB.load();
+      const approved = data.submissions
+        .filter(s => !s.deleted && PUBLIC_STATUSES.has(s.status))
+        .sort((a, b) => (b.submitted_at || "").localeCompare(a.submitted_at || ""));
+
+      const forNews = approved.filter(s => submissionTarget(s) === "news");
+      const forReviews = approved.filter(s => submissionTarget(s) === "review");
+
+      // Public News: only post_target === "news"
+      const newsHtml = forNews.map(s => {
+        const c = data.clients.find(x => x.id === s.client_id && !x.deleted);
+        if (!c) return "";
+        const flag = FLAG[c.country_code] || "🌍";
+        const body = (s.additional_info || "").trim() || "Documents reviewed and approved by the TCB FINANCIAL ADVISORY team.";
+        const title = body.length > 80 ? body.slice(0, 77) + "…" : body;
+        const date = fmtDateDMY(s.approved_at || s.submitted_at) || fmt(s.submitted_at).split(",")[0] || "";
+        const views = s.view_count || 0;
+        const imgs = data.documents.filter(d =>
+          d.submission_id === s.id && !d.deleted && d.dataUrl &&
+          ((d.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name || ""))
+        );
+        window.__galleries = window.__galleries || {};
+        window.__galleries[s.id] = imgs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+        const gallery = imgs.length ? `<div class="news-gallery">${imgs.map((d, i) =>
+          `<button type="button" class="thumb" data-gallery="${esc(s.id)}" data-index="${i}" title="View ${esc(d.title || d.name)}">
+            <img src="${d.dataUrl}" alt="${esc(d.title || d.name)}" loading="lazy">
+          </button>`
+        ).join("")}</div>` : "";
+        return `<article class="news-card" data-news-client="${esc(s.client_id)}">
+          <div class="news-label">Public news</div>
+          <h3 class="news-title news-open-profile" data-open-client-profile="${esc(s.client_id)}" title="View ${esc(c.full_name)}'s profile">${esc(title)}</h3>
+          <p class="news-excerpt news-open-profile" data-open-client-profile="${esc(s.client_id)}">${esc(body)}</p>
+          ${gallery}
+          ${reactionButtonsHtml(s)}
+          <div class="news-meta news-open-profile" data-open-client-profile="${esc(s.client_id)}">
+            <span>${esc(c.full_name)}</span>
+            <span>${flag} ${esc(c.country || c.country_code || "")}</span>
+            <span>📅 ${esc(date)}</span>
+            <span>👁 ${views}</span>
+          </div>
+        </article>`;
+      }).filter(Boolean).join("");
+
+      grid.innerHTML = newsHtml || `<p class="empty-hint">No public news posts yet.</p>`;
+
+      // Client Review History: only post_target === "review"
+      list.innerHTML = forReviews.map(s => {
+        const c = data.clients.find(x => x.id === s.client_id);
+        if (!c || c.deleted) return "";
+        const flag = FLAG[c.country_code] || "🌍";
+        const body = (s.additional_info || "").trim() || "Documents reviewed and approved by the TCB FINANCIAL ADVISORY team.";
+        const views = s.view_count || 0;
+        const imgs = data.documents.filter(d =>
+          d.submission_id === s.id && !d.deleted && d.dataUrl &&
+          ((d.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name || ""))
+        );
+        const gallery = imgs.length ? `<div class="review-gallery">${imgs.map((d, i) =>
+          `<button type="button" class="thumb" data-gallery="${esc(s.id)}" data-index="${i}" title="${esc(d.title || d.name)}">
+            <img src="${d.dataUrl}" alt="${esc(d.title || d.name)}" loading="lazy">
+          </button>`
+        ).join("")}</div>` : "";
+        window.__galleries = window.__galleries || {};
+        window.__galleries[s.id] = imgs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+        const approvedLabel = s.approved_at
+          ? `Approved ${esc(fmtDateDMY(s.approved_at))}`
+          : (STATUS_LABEL[s.status] || s.status);
+        return `<article class="review-card" data-sub-id="${esc(s.id)}">
+          <div class="review-header">
+            <div class="review-avatar">👤</div>
+            <div>
+              <a href="#client/${esc(s.client_id)}" class="review-author-link" data-open-client-profile="${esc(s.client_id)}" title="View client profile">${esc(c.full_name)}</a>
+              <div class="review-meta">
+                <span>${flag} ${esc(c.country || "")}</span>
+                <span>📅 Submitted ${esc(fmtDateDMY(s.submitted_at) || fmt(s.submitted_at).split(",")[0])}</span>
+                ${s.approved_at ? `<span>✓ Approved ${esc(fmtDateDMY(s.approved_at))}</span>` : ""}
+                <span><code>${esc(s.reference)}</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="review-body">${esc(body)}</div>
+          ${gallery}
+          <div class="review-views">👁 ${views} Review Views · ${esc(approvedLabel)}</div>
+        </article>`;
+      }).filter(Boolean).join("");
+
+      if (empty) empty.hidden = forReviews.length > 0;
+      if (!forReviews.length) list.innerHTML = "";
+    }
+
+    // ========== CLIENT PROFILE DETAILS ==========
+    function openClientProfile(clientId, e) {
+      if (e) e.preventDefault();
+      if (!clientId) return;
+      document.body.classList.remove("show-upload", "show-admin");
+      document.body.classList.add("show-client");
+      const nav = document.getElementById("main-nav");
+      if (nav) nav.classList.remove("open");
+      if (location.hash !== "#client/" + clientId) {
+        history.pushState({ clientId }, "", "#client/" + clientId);
+      }
+      renderClientProfile(clientId);
+      window.scrollTo(0, 0);
+    }
+
+    function renderClientProfile(clientId) {
+      const root = document.getElementById("client-detail-root");
+      if (!root) return;
+      const data = DB.load();
+      const c = data.clients.find(x => x.id === clientId && !x.deleted);
+      if (!c) {
+        root.innerHTML = `
+          <div class="client-detail-card">
+            <h2>Client not found</h2>
+            <p class="empty-hint">No client matches this profile. It may have been removed.</p>
+            <a href="#clients" class="btn btn-primary btn-sm" id="btn-client-missing-back">Back to Clients</a>
+          </div>`;
+        const b = document.getElementById("btn-client-missing-back");
+        if (b) b.onclick = e => { e.preventDefault(); openHome(e); location.hash = "clients"; };
+        return;
+      }
+      const flag = FLAG[c.country_code] || "🌍";
+      const reviews = data.submissions
+        .filter(s => s.client_id === clientId && !s.deleted && PUBLIC_STATUSES.has(s.status))
+        .sort((a, b) => (b.submitted_at || "").localeCompare(a.submitted_at || ""));
+      // Public page: only approved submissions/docs (no pending/internal records)
+      const allSubs = reviews.slice();
+      const pictureViews = reviews.reduce((sum, s) => sum + (s.view_count || 0), 0);
+      const approvedIds = new Set(reviews.map(s => s.id));
+      const docs = data.documents.filter(d => d.client_id === clientId && !d.deleted && approvedIds.has(d.submission_id));
+      const regDate = fmtDateDMY(c.created_at) || fmt(c.created_at).split(",")[0] || "—";
+
+      const reviewHtml = reviews.length
+        ? reviews.map(s => {
+            const body = (s.additional_info || "").trim() || "Documents reviewed and approved by the TCB FINANCIAL ADVISORY team.";
+            const imgs = data.documents.filter(d =>
+              d.submission_id === s.id && !d.deleted && d.dataUrl &&
+              ((d.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name || ""))
+            );
+            window.__galleries = window.__galleries || {};
+            window.__galleries[s.id] = imgs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+            const gallery = imgs.length ? `<div class="review-gallery">${imgs.map((d, i) =>
+              `<button type="button" class="thumb" data-gallery="${esc(s.id)}" data-index="${i}" title="${esc(d.title || d.name)}">
+                <img src="${d.dataUrl}" alt="${esc(d.title || d.name)}" loading="lazy">
+              </button>`
+            ).join("")}</div>` : "";
+            const approvedLabel = s.approved_at
+              ? `Approved ${esc(fmtDateDMY(s.approved_at))}`
+              : (STATUS_LABEL[s.status] || s.status);
+            return `<article class="review-card" data-sub-id="${esc(s.id)}">
+              <div class="review-meta" style="margin-bottom:0.65rem">
+                <span>📅 Submitted ${esc(fmtDateDMY(s.submitted_at) || "—")}</span>
+                ${s.approved_at ? `<span>✓ Approved ${esc(fmtDateDMY(s.approved_at))}</span>` : ""}
+                <span><code>${esc(s.reference)}</code></span>
+                <span>👁 ${s.view_count || 0} views</span>
+              </div>
+              <div class="review-body">${esc(body)}</div>
+              ${gallery}
+              <div class="review-views">${esc(approvedLabel)}</div>
+            </article>`;
+          }).join("")
+        : `<p class="empty-hint">No approved public reviews for this client yet.</p>`;
+
+      const activityHtml = allSubs.length
+        ? `<table class="admin-table"><thead><tr>
+            <th>Reference</th><th>Status</th><th>Submitted</th><th>Views</th>
+          </tr></thead><tbody>
+          ${allSubs.map(s => `<tr>
+            <td><code>${esc(s.reference)}</code></td>
+            <td>${esc(STATUS_LABEL[s.status] || s.status)}</td>
+            <td>${esc(fmtDateDMY(s.submitted_at) || "—")}</td>
+            <td>${s.view_count || 0}</td>
+          </tr>`).join("")}
+          </tbody></table>`
+        : `<p class="empty-hint">No submissions recorded.</p>`;
+
+      root.innerHTML = `
+        <div class="client-hero">
+          <div class="client-hero-avatar" aria-hidden="true">👤</div>
+          <div>
+            <p class="section-tag">Client profile</p>
+            <h1>${esc(c.full_name)}</h1>
+            <div class="client-hero-meta">
+              <span>${flag} ${esc(c.country || c.country_code || "—")}</span>
+              <span>📅 Registered ${esc(regDate)}</span>
+              <span>ID <code style="font-size:0.85em">${esc(c.id)}</code></span>
+            </div>
+          </div>
+        </div>
+        <div class="client-stat-grid">
+          <div class="client-stat-card"><strong>${reviews.length}</strong><span>Total Reviews</span></div>
+          <div class="client-stat-card"><strong>${pictureViews}</strong><span>Picture Views</span></div>
+          <div class="client-stat-card"><strong>${allSubs.length}</strong><span>Submissions</span></div>
+          <div class="client-stat-card"><strong>${docs.length}</strong><span>Documents</span></div>
+        </div>
+        <div class="client-detail-card">
+          <h2>Client information</h2>
+          <dl class="client-info-list">
+            <div><dt>Full name</dt><dd>${esc(c.full_name)}</dd></div>
+            <div><dt>Country</dt><dd>${flag} ${esc(c.country || c.country_code || "—")}</dd></div>
+            <div><dt>Registration date</dt><dd>${esc(regDate)}</dd></div>
+            <div><dt>Client ID</dt><dd><code>${esc(c.id)}</code></dd></div>
+            <div><dt>Status</dt><dd>${esc(c.status || "active")}</dd></div>
+            <div><dt>Last updated</dt><dd>${esc(fmtDateDMY(c.updated_at) || fmt(c.updated_at) || "—")}</dd></div>
+          </dl>
+        </div>
+        <div class="client-detail-card">
+          <h2>Review history</h2>
+          <div class="review-list">${reviewHtml}</div>
+        </div>
+        <div class="client-detail-card">
+          <h2>Submissions &amp; activity</h2>
+          <div class="table-wrap">${activityHtml}</div>
+        </div>
+        <div style="margin-top:0.5rem">
+          <a href="#clients" class="btn btn-ghost" id="btn-back-clients-bottom">← Back to Clients</a>
+        </div>
+      `;
+      const bottom = document.getElementById("btn-back-clients-bottom");
+      if (bottom) bottom.onclick = e => { e.preventDefault(); openHome(e); location.hash = "clients"; };
+    }
+
+    // Open client profile from cards / names
+    document.body.addEventListener("click", e => {
+      const el = e.target.closest("[data-open-client-profile]");
+      if (!el) return;
+      e.preventDefault();
+      openClientProfile(el.getAttribute("data-open-client-profile"), e);
+    });
+    document.body.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const el = e.target.closest("[data-open-client-profile]");
+      if (!el) return;
+      e.preventDefault();
+      openClientProfile(el.getAttribute("data-open-client-profile"), e);
+    });
+
+    // ========== USER ACCOUNT (client portal) ==========
+    function getCurrentUser() {
+      const id = store.sessionGet("syn_user_id");
+      if (!id) return null;
+      const data = DB.load();
+      return (data.users || []).find(u => u.id === id) || null;
+    }
+    function setCurrentUser(userId) {
+      if (userId) store.sessionSet("syn_user_id", userId);
+      else store.sessionDel("syn_user_id");
+    }
+    function showUserPanel(name) {
+      document.querySelectorAll(".user-portal-nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.userPanel === name);
+      });
+      document.querySelectorAll(".user-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + name);
+      });
+      if (name === "dash") renderUserDashboard();
+      if (name === "activity") renderUserActivity();
+      if (name === "account") fillAccountForm();
+      if (name === "upload") {
+        const form = document.getElementById("upload-form");
+        const success = document.getElementById("success-panel");
+        if (form) form.hidden = false;
+        if (success) success.hidden = true;
+        fillUploadFromUser();
+      }
+    }
+    function fillUploadFromUser() {
+      const u = getCurrentUser();
+      if (!u) return;
+      const form = document.getElementById("upload-form");
+      if (!form) return;
+      form.full_name.value = u.full_name || "";
+      form.email.value = u.email || "";
+      const sel = document.getElementById("country_select");
+      if (sel && u.country_code) {
+        sel.value = u.country_code;
+        const hidden = document.getElementById("country_name");
+        if (hidden) hidden.value = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : (u.country || "");
+      }
+    }
+    function fillAccountForm() {
+      const u = getCurrentUser();
+      if (!u) return;
+      document.getElementById("acc-name").value = u.full_name || "";
+      document.getElementById("acc-email").value = u.email || "";
+      const sel = document.getElementById("acc_country_select");
+      if (sel && u.country_code) {
+        sel.value = u.country_code;
+        document.getElementById("acc_country_name").value =
+          sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : (u.country || "");
+      }
+      document.getElementById("acc-pw-current").value = "";
+      document.getElementById("acc-pw-new").value = "";
+      document.getElementById("account-msg").textContent = "";
+    }
+    function renderUserDashboard() {
+      const u = getCurrentUser();
+      if (!u) return;
+      document.getElementById("user-portal-name").textContent = u.full_name || u.email;
+      document.getElementById("dash-greeting").textContent = "Welcome, " + (u.full_name || "client");
+      const data = DB.load();
+      const client = data.clients.find(c => c.email === u.email && !c.deleted);
+      const subs = client
+        ? data.submissions.filter(s => s.client_id === client.id && !s.deleted)
+        : [];
+      const docs = client
+        ? data.documents.filter(d => d.client_id === client.id && !d.deleted)
+        : [];
+      document.getElementById("ud-subs").textContent = subs.length;
+      document.getElementById("ud-pending").textContent = subs.filter(s => s.status === "pending_review" || s.status === "under_review").length;
+      document.getElementById("ud-approved").textContent = subs.filter(s => APPROVED_STATUSES.has(s.status)).length;
+      document.getElementById("ud-docs").textContent = docs.length;
+      const flag = FLAG[u.country_code] || "🌍";
+      document.getElementById("user-dash-info").innerHTML = `
+        <div><dt>Full name</dt><dd>${esc(u.full_name)}</dd></div>
+        <div><dt>Email</dt><dd>${esc(u.email)}</dd></div>
+        <div><dt>Country</dt><dd>${flag} ${esc(u.country || u.country_code || "—")}</dd></div>
+        <div><dt>Member since</dt><dd>${esc(fmtDateDMY(u.created_at) || fmt(u.created_at) || "—")}</dd></div>
+        <div><dt>Account ID</dt><dd><code>${esc(u.id)}</code></dd></div>
+        <div><dt>Linked client</dt><dd>${client ? esc(client.full_name) : "Not yet (upload once to link)"}</dd></div>
+      `;
+      const recent = subs.slice().sort((a, b) => (b.submitted_at || "").localeCompare(a.submitted_at || "")).slice(0, 5);
+      document.getElementById("user-dash-recent").innerHTML = recent.length
+        ? `<table class="admin-table"><thead><tr><th>Reference</th><th>Status</th><th>Submitted</th></tr></thead><tbody>
+          ${recent.map(s => `<tr>
+            <td><code>${esc(s.reference)}</code></td>
+            <td>${esc(STATUS_LABEL[s.status] || s.status)}</td>
+            <td>${esc(fmtDateDMY(s.submitted_at) || "—")}</td>
+          </tr>`).join("")}
+          </tbody></table>`
+        : `<p class="empty-hint">No submissions yet. Upload documents to get started.</p>`;
+    }
+    function renderUserActivity() {
+      const u = getCurrentUser();
+      if (!u) return;
+      const data = DB.load();
+      const client = data.clients.find(c => c.email === u.email && !c.deleted);
+      const subs = client
+        ? data.submissions.filter(s => s.client_id === client.id && !s.deleted)
+            .sort((a, b) => (b.submitted_at || "").localeCompare(a.submitted_at || ""))
+        : [];
+      const root = document.getElementById("user-activity-list");
+      if (!subs.length) {
+        root.innerHTML = `<p class="empty-hint">No activity yet.</p>`;
+        return;
+      }
+      root.innerHTML = subs.map(s => {
+        const docs = data.documents.filter(d => d.submission_id === s.id && !d.deleted);
+        const dest = submissionTarget(s) === "news" ? "Public News" : "Client Review History";
+        return `<div class="doc-row" style="flex-direction:column;align-items:flex-start;gap:0.35rem">
+          <div><strong><code>${esc(s.reference)}</code></strong> · ${esc(STATUS_LABEL[s.status] || s.status)} · ${esc(dest)}</div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">
+            Submitted ${esc(fmtDateDMY(s.submitted_at) || "—")}
+            ${s.approved_at ? " · Approved " + esc(fmtDateDMY(s.approved_at)) : ""}
+            · ${docs.length} file(s) · ${s.view_count || 0} views
+          </div>
+          ${s.additional_info ? `<div style="font-size:0.9rem">${esc(s.additional_info)}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+    function showUserAuth() {
+      document.getElementById("user-auth").hidden = false;
+      document.getElementById("user-portal").hidden = true;
+      document.getElementById("login-error").textContent = "";
+      document.getElementById("register-error").textContent = "";
+    }
+    function showUserPortal() {
+      const u = getCurrentUser();
+      if (!u) { showUserAuth(); return; }
+      document.getElementById("user-auth").hidden = true;
+      document.getElementById("user-portal").hidden = false;
+      document.getElementById("user-portal-name").textContent = u.full_name || u.email;
+      showUserPanel("dash");
+    }
+
+    // ========== VIEWS ==========
+    function openUpload(e) {
+      if (e) e.preventDefault();
+      document.body.classList.remove("show-admin", "show-client");
+      document.body.classList.add("show-upload");
+      window.scrollTo(0, 0);
+      document.getElementById("main-nav").classList.remove("open");
+      if (getCurrentUser()) showUserPortal();
+      else showUserAuth();
+    }
+    function openHome(e) {
+      if (e) e.preventDefault();
+      document.body.classList.remove("show-upload", "show-admin", "show-client");
+      if ((location.hash || "").indexOf("client/") === 1) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+      renderPublicReviews();
+    }
+    function openAdmin(e) {
+      if (e) e.preventDefault();
+      document.body.classList.remove("show-upload", "show-client");
+      document.body.classList.add("show-admin");
+      window.scrollTo(0, 0);
+      document.getElementById("main-nav").classList.remove("open");
+    }
+    document.getElementById("btn-open-upload").addEventListener("click", openUpload);
+    document.getElementById("btn-back-home").addEventListener("click", openHome);
+    document.getElementById("btn-success-home").addEventListener("click", openHome);
+    document.getElementById("btn-success-dash").addEventListener("click", () => showUserPanel("dash"));
+    document.getElementById("logo-home").addEventListener("click", openHome);
+    document.getElementById("btn-open-admin").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-home").addEventListener("click", openHome);
+
+    // Auth tabs
+    document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-auth-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        const tab = btn.dataset.authTab;
+        document.getElementById("user-login-form").hidden = tab !== "login";
+        document.getElementById("user-register-form").hidden = tab !== "register";
+        document.getElementById("login-error").textContent = "";
+        document.getElementById("register-error").textContent = "";
+      });
+    });
+    // Portal nav
+    document.querySelectorAll("[data-user-panel]").forEach(btn => {
+      btn.addEventListener("click", () => showUserPanel(btn.dataset.userPanel));
+    });
+    document.getElementById("btn-go-upload").addEventListener("click", () => showUserPanel("upload"));
+    document.getElementById("btn-user-logout").addEventListener("click", () => {
+      setCurrentUser(null);
+      showUserAuth();
+    });
+    document.getElementById("user-login-form").onsubmit = e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get("email") || "").trim().toLowerCase();
+      const password = String(fd.get("password") || "");
+      const data = DB.load();
+      const user = (data.users || []).find(u => u.email === email);
+      if (!user || user.password !== password) {
+        document.getElementById("login-error").textContent = "Invalid email or password.";
+        return;
+      }
+      setCurrentUser(user.id);
+      showUserPortal();
+    };
+    document.getElementById("user-register-form").onsubmit = e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const full_name = String(fd.get("full_name") || "").trim();
+      const email = String(fd.get("email") || "").trim().toLowerCase();
+      const password = String(fd.get("password") || "");
+      const password2 = String(fd.get("password2") || "");
+      const country_code = String(fd.get("country_code") || "");
+      const country = document.getElementById("reg_country_name").value || "";
+      const err = document.getElementById("register-error");
+      if (!full_name || !email) { err.textContent = "Name and email are required."; return; }
+      if (password.length < 8) { err.textContent = "Password must be at least 8 characters."; return; }
+      if (password !== password2) { err.textContent = "Passwords do not match."; return; }
+      const data = DB.load();
+      if ((data.users || []).some(u => u.email === email)) {
+        err.textContent = "An account with this email already exists. Sign in instead.";
+        return;
+      }
+      const user = {
+        id: uid(), full_name, email, password,
+        country, country_code,
+        created_at: now(), updated_at: now()
+      };
+      data.users.push(user);
+      // Link or create client profile with same email
+      let client = data.clients.find(c => c.email === email && !c.deleted);
+      if (!client) {
+        client = {
+          id: uid(), full_name, email, country, country_code,
+          status: "active", created_at: now(), updated_at: now(), deleted: false, notes: ""
+        };
+        data.clients.push(client);
+      } else {
+        client.full_name = full_name;
+        client.country = country;
+        client.country_code = country_code;
+        client.updated_at = now();
+      }
+      DB.save(data);
+      log("register_user", "user", user.id, email);
+      setCurrentUser(user.id);
+      showUserPortal();
+    };
+    document.getElementById("user-account-form").onsubmit = e => {
+      e.preventDefault();
+      const u = getCurrentUser();
+      if (!u) return;
+      const data = DB.load();
+      const user = data.users.find(x => x.id === u.id);
+      if (!user) return;
+      const name = document.getElementById("acc-name").value.trim();
+      if (!name) {
+        document.getElementById("account-msg").textContent = "Name is required.";
+        return;
+      }
+      user.full_name = name;
+      const sel = document.getElementById("acc_country_select");
+      user.country_code = sel.value;
+      user.country = document.getElementById("acc_country_name").value ||
+        (sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "");
+      const cur = document.getElementById("acc-pw-current").value;
+      const neu = document.getElementById("acc-pw-new").value;
+      if (neu) {
+        if (cur !== user.password) {
+          document.getElementById("account-msg").textContent = "Current password is incorrect.";
+          return;
+        }
+        if (neu.length < 8) {
+          document.getElementById("account-msg").textContent = "New password must be at least 8 characters.";
+          return;
+        }
+        user.password = neu;
+      }
+      user.updated_at = now();
+      const client = data.clients.find(c => c.email === user.email && !c.deleted);
+      if (client) {
+        client.full_name = user.full_name;
+        client.country = user.country;
+        client.country_code = user.country_code;
+        client.updated_at = now();
+      }
+      DB.save(data);
+      document.getElementById("account-msg").style.color = "var(--accent)";
+      document.getElementById("account-msg").textContent = "Account saved.";
+      document.getElementById("user-portal-name").textContent = user.full_name;
+    };
+    document.getElementById("btn-back-clients").addEventListener("click", e => {
+      e.preventDefault();
+      openHome(e);
+      location.hash = "clients";
+      setTimeout(() => {
+        const sec = document.getElementById("clients");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    });
+    document.querySelectorAll(".nav-home-link").forEach(a => {
+      a.addEventListener("click", () => {
+        document.body.classList.remove("show-upload", "show-admin", "show-client");
+        document.getElementById("main-nav").classList.remove("open");
+      });
+    });
+    document.getElementById("nav-toggle").onclick = () =>
+      document.getElementById("main-nav").classList.toggle("open");
+
+    // Hash routing: #client/{id} opens the client details page
+    function routeFromHash() {
+      const h = (location.hash || "").replace(/^#/, "");
+      const m = h.match(/^client\/(.+)$/);
+      if (m) {
+        openClientProfile(decodeURIComponent(m[1]));
+        return;
+      }
+      if (document.body.classList.contains("show-client")) {
+        openHome();
+        if (h === "clients") {
+          setTimeout(() => {
+            const sec = document.getElementById("clients");
+            if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 50);
+        }
+      }
+    }
+    window.addEventListener("hashchange", routeFromHash);
+    window.addEventListener("popstate", routeFromHash);
+
+    // ========== COUNTRY + UPLOAD (3 slots) ==========
+    const COUNTRIES = [["US","United States"],["GB","United Kingdom"],["CH","Switzerland"],["DE","Germany"],["FR","France"],["NG","Nigeria"],["GH","Ghana"],["ZA","South Africa"],["KE","Kenya"],["UG","Uganda"],["EC","Ecuador"],["AU","Australia"],["CA","Canada"],["IN","India"],["NL","Netherlands"]];
+    const code = ((navigator.language||"en-US").split("-")[1]||"US").toUpperCase();
+    const defaultCode = COUNTRIES.some(([c]) => c === code) ? code : "CH";
+    function fillCountrySelect(selectId, hiddenId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.innerHTML = COUNTRIES.map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
+      sel.value = defaultCode;
+      const hidden = document.getElementById(hiddenId);
+      if (hidden) hidden.value = sel.options[sel.selectedIndex].text;
+      sel.onchange = () => {
+        if (hidden) hidden.value = sel.options[sel.selectedIndex].text;
+      };
+    }
+    fillCountrySelect("country_select", "country_name");
+    fillCountrySelect("reg_country_select", "reg_country_name");
+    fillCountrySelect("acc_country_select", "acc_country_name");
+
+    const slotsState = {1:[],2:[],3:[]};
+    const MAX = 8*1024*1024;
+    function renderSlots(){
+      const root = document.getElementById("slots");
+      root.innerHTML = "";
+      for(let i=1;i<=3;i++){
+        const el = document.createElement("div");
+        el.className = "slot"; el.dataset.slot = i;
+        el.innerHTML = `<div class="slot-header"><span class="slot-label"><span class="slot-num">${i}</span> Document Upload ${i}</span></div>
+          <div class="slot-drop"><p>Drag & drop files here, or</p>
+          <label class="file-btn">Choose file<input type="file" hidden multiple accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.txt,.csv"></label></div>
+          <div class="file-list"></div>`;
+        el.querySelector("input").onchange = e => addFiles(i, e.target.files);
+        el.ondragover = e => { e.preventDefault(); el.classList.add("dragover"); };
+        el.ondragleave = () => el.classList.remove("dragover");
+        el.ondrop = e => { e.preventDefault(); el.classList.remove("dragover"); addFiles(i, e.dataTransfer.files); };
+        root.appendChild(el);
+      }
+    }
+    function addFiles(slot, list){
+      for(const f of list){ if(f.size>MAX){ alert(f.name+" exceeds 8 MB"); continue; } slotsState[slot].push(f); }
+      refreshSlot(slot);
+    }
+    function refreshSlot(slot){
+      const list = document.querySelector(`.slot[data-slot="${slot}"] .file-list`);
+      list.innerHTML = slotsState[slot].map((f,idx)=>`<div class="file-item"><span>${esc(f.name)} <small>(${(f.size/1024).toFixed(1)} KB)</small></span>
+        <button type="button" class="remove" data-s="${slot}" data-i="${idx}">×</button></div>`).join("");
+      list.querySelectorAll(".remove").forEach(b=>b.onclick=()=>{ slotsState[+b.dataset.s].splice(+b.dataset.i,1); refreshSlot(+b.dataset.s); });
+    }
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+    document.getElementById("upload-form").onsubmit = async e => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        alert("Please sign in to upload documents.");
+        showUserAuth();
+        return;
+      }
+      const f = e.target;
+      // Always use account identity
+      f.full_name.value = user.full_name;
+      f.email.value = user.email;
+      if (!f.full_name.value.trim() || !f.email.value.trim()) {
+        alert("Please complete your account profile before uploading.");
+        return;
+      }
+      const ref = "SYN-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+      const data = DB.load();
+      let client = data.clients.find(c => c.email === user.email && !c.deleted);
+      if (!client) {
+        client = {
+          id: uid(), full_name: user.full_name, email: user.email,
+          country: f.country.value || user.country, country_code: f.country_code.value || user.country_code,
+          status: "active", created_at: now(), updated_at: now(), deleted: false, notes: ""
+        };
+        data.clients.push(client);
+        log("create_client", "client", client.id, client.full_name + " (portal)");
+      } else {
+        client.full_name = user.full_name;
+        client.country = f.country.value || user.country;
+        client.country_code = f.country_code.value || user.country_code;
+        client.updated_at = now();
+      }
+      // Keep user country in sync with upload form choice
+      const uRec = data.users.find(x => x.id === user.id);
+      if (uRec) {
+        uRec.country = client.country;
+        uRec.country_code = client.country_code;
+        uRec.updated_at = now();
+      }
+      const postTarget = (f.post_target && f.post_target.value === "news") ? "news" : "review";
+      const sub = {
+        id: uid(), reference: ref, client_id: client.id, user_id: user.id,
+        additional_info: f.additional_info.value.trim(), status: "pending_review",
+        post_target: postTarget,
+        submitted_at: now(), updated_at: now(), admin_notes: "", approved_at: null, deleted: false,
+        view_count: 0,
+        reactions: { like: 0 }
+      };
+      data.submissions.push(sub);
+      for (let s = 1; s <= 3; s++) {
+        for (const file of slotsState[s]) {
+          let dataUrl = null;
+          try { dataUrl = await readFileAsDataURL(file); } catch(_) {}
+          data.documents.push({
+            id: uid(), client_id: client.id, submission_id: sub.id, slot: s,
+            name: file.name, size: file.size, type: file.type || "",
+            title: file.name, description: "", admin_notes: "",
+            uploaded_at: now(), updated_at: now(), deleted: false, dataUrl
+          });
+        }
+      }
+      log("submission", "submission", sub.id, ref);
+      DB.save(data);
+      // also keep legacy key in sync for safety
+      store.localSet("syn_submissions", JSON.stringify(
+        data.submissions.filter(x => !x.deleted).map(s => {
+          const c = data.clients.find(cl => cl.id === s.client_id) || {};
+          return {
+            reference: s.reference, full_name: c.full_name, email: c.email, country: c.country,
+            country_code: c.country_code, additional_info: s.additional_info, status: s.status,
+            submitted_at: s.submitted_at,
+            files: data.documents.filter(d => d.submission_id === s.id && !d.deleted).map(d => ({ slot: d.slot, name: d.name, size: d.size, type: d.type }))
+          };
+        })
+      ));
+      f.hidden = true;
+      document.getElementById("success-panel").hidden = false;
+      document.getElementById("success-ref").textContent = ref;
+      Object.keys(slotsState).forEach(k => slotsState[k] = []);
+      renderSlots();
+    };
+    renderSlots();
+    renderPublicReviews();
+    routeFromHash();
+
+    // ========== MARKET TICKER (continuous + auto-refresh) ==========
+    const TICKER_TOPICS = [
+      { cat: "Stocks", key: "stocks" },
+      { cat: "Crypto", key: "crypto" },
+      { cat: "Trading", key: "trading" },
+      { cat: "Gold", key: "gold" },
+      { cat: "Real Estate", key: "realestate" },
+      { cat: "Tech", key: "tech" },
+      { cat: "News", key: "news" }
+    ];
+
+    function tickerFallbackItems() {
+      const t = new Date();
+      const stamp = t.toLocaleTimeString();
+      return [
+        { cat: "Stocks", val: "Global equities in focus · " + stamp },
+        { cat: "Crypto", val: "Digital assets monitoring · " + stamp },
+        { cat: "Trading", val: "FX & commodities desks active · " + stamp },
+        { cat: "Gold", val: "Precious metals watch · " + stamp },
+        { cat: "Real Estate", val: "Property markets update · " + stamp },
+        { cat: "Tech", val: "Technology sector pulse · " + stamp },
+        { cat: "News", val: "Breaking markets briefing · " + stamp }
+      ];
+    }
+
+    async function fetchTickerItems() {
+      const items = [];
+      try {
+        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true", { cache: "no-store" });
+        if (res.ok) {
+          const j = await res.json();
+          const row = (id, label) => {
+            const p = j[id];
+            if (!p) return;
+            const ch = p.usd_24h_change;
+            const cls = ch >= 0 ? "up" : "down";
+            const sign = ch >= 0 ? "+" : "";
+            items.push({ cat: "Crypto", val: label + " $" + p.usd.toLocaleString(undefined,{maximumFractionDigits:0}) + " ", change: sign + ch.toFixed(2) + "%", cls });
+          };
+          row("bitcoin", "BTC");
+          row("ethereum", "ETH");
+          row("solana", "SOL");
+        }
+      } catch (e) { /* offline / blocked */ }
+
+      // Rotating topic lines (always present) with live timestamp so the strip stays "updated"
+      const now = new Date();
+      const day = now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      const time = now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      items.push(
+        { cat: "Stocks", val: "Investment stocks · session " + day + " " + time },
+        { cat: "Trading", val: "Active trading desks · updated " + time },
+        { cat: "Gold", val: "Gold & precious metals · watch " + time },
+        { cat: "Real Estate", val: "Real estate markets · briefing " + day },
+        { cat: "Tech", val: "Tech sector · innovation & earnings " + time },
+        { cat: "News", val: "Market news cycle · refreshed " + time }
+      );
+      return items.length ? items : tickerFallbackItems();
+    }
+
+    function buildTickerHtml(items) {
+      return items.map(it => {
+        const change = it.change ? `<span class="${it.cls || ""}">${esc(it.change)}</span>` : "";
+        return `<span class="ticker-item"><span class="cat">${esc(it.cat)}</span><span class="val">${esc(it.val)}</span>${change}</span>`;
+      }).join("");
+    }
+
+    async function refreshMarketTicker() {
+      const track = document.getElementById("market-ticker-track");
+      const updated = document.getElementById("ticker-updated");
+      if (!track) return;
+      const items = await fetchTickerItems();
+      const htmlItems = buildTickerHtml(items);
+      // Duplicate for seamless CSS loop
+      track.innerHTML = htmlItems + htmlItems;
+      if (updated) {
+        updated.textContent = "Last updated " + new Date().toLocaleString() + (typeof HAS_LOCAL !== "undefined" && !HAS_LOCAL ? " · live feed when online" : "");
+      }
+      // Adjust animation duration by content width
+      requestAnimationFrame(() => {
+        const w = track.scrollWidth / 2;
+        const pxPerSec = 60;
+        const dur = Math.max(25, Math.min(90, w / pxPerSec));
+        track.style.animationDuration = dur + "s";
+      });
+    }
+
+    refreshMarketTicker();
+    setInterval(refreshMarketTicker, 60 * 1000); // refresh every minute
+
+
+    // ========== ADMIN AUTH ==========
+    function isLoggedIn() { return store.sessionGet("syn_admin_ok") === "1"; }
+    function showDash() {
+      document.getElementById("admin-login-wrap").style.display = "none";
+      document.getElementById("admin-dash").classList.add("show");
+      renderAll();
+    }
+    function hideDash() {
+      store.sessionDel("syn_admin_ok");
+      document.getElementById("admin-dash").classList.remove("show");
+      document.getElementById("admin-login-wrap").style.display = "";
+    }
+    if (isLoggedIn()) showDash();
+
+    document.getElementById("admin-login-form").onsubmit = e => {
+      e.preventDefault();
+      const data = DB.load();
+      const fd = new FormData(e.target);
+      const email = fd.get("email").trim().toLowerCase();
+      const pass = fd.get("password");
+      if (email === data.settings.email.toLowerCase() && pass === data.settings.password) {
+        store.sessionSet("syn_admin_ok", "1");
+        log("login", "admin", data.settings.email, "success");
+        showDash();
+      } else {
+        alert("Invalid email or password");
+      }
+    };
+    document.getElementById("admin-logout").onclick = () => {
+      log("logout", "admin", DB.load().settings.email, "");
+      hideDash();
+    };
+    document.getElementById("btn-forgot").onclick = e => {
+      e.preventDefault();
+      document.getElementById("forgot-box").hidden = !document.getElementById("forgot-box").hidden;
+    };
+    document.getElementById("btn-forgot-submit").onclick = () => {
+      const email = document.getElementById("forgot-email").value.trim().toLowerCase();
+      const data = DB.load();
+      if (email === data.settings.email.toLowerCase()) {
+        document.getElementById("forgot-result").textContent =
+          "Verified. Preview password: " + data.settings.password + " (change this after deploy).";
+      } else {
+        document.getElementById("forgot-result").textContent = "If that email is registered, recovery instructions would be sent.";
+      }
+    };
+
+    // ========== NAV ==========
+    const titles = {
+      overview: "Dashboard Overview", clients: "All Clients", profiles: "Client Profiles",
+      documents: "Document Management", submissions: "Client Submissions", pending: "Pending Reviews",
+      approved: "Approved Documents", completed: "Completed Submissions", deleted: "Deleted / Recovery",
+      activity: "Activity Logs", settings: "Administrator Settings"
+    };
+    document.querySelectorAll(".admin-side button[data-nav]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".admin-side button[data-nav]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-panel").forEach(p => { p.hidden = true; p.classList.remove("active"); });
+        const panel = document.getElementById("nav-" + btn.dataset.nav);
+        panel.hidden = false; panel.classList.add("active");
+        document.getElementById("admin-page-title").textContent = titles[btn.dataset.nav] || btn.dataset.nav;
+        renderAll();
+      };
+    });
+
+    // ========== RENDER ==========
+    function renderAll() {
+      const data = DB.load();
+      const clients = data.clients.filter(c => !c.deleted);
+      const deletedClients = data.clients.filter(c => c.deleted);
+      const subs = data.submissions.filter(s => !s.deleted);
+      const docs = data.documents.filter(d => !d.deleted);
+      const deletedDocs = data.documents.filter(d => d.deleted);
+
+      document.getElementById("st-clients").textContent = clients.length;
+      document.getElementById("st-subs").textContent = subs.length;
+      document.getElementById("st-pending").textContent = subs.filter(s => s.status === "pending_review").length;
+      document.getElementById("st-files").textContent = docs.length;
+      document.getElementById("st-completed").textContent = subs.filter(s => s.status === "completed").length;
+      document.getElementById("st-deleted").textContent = deletedClients.length + deletedDocs.length;
+
+      // overview activity
+      document.getElementById("overview-activity").innerHTML = data.activity.length
+        ? `<table class="admin-table"><thead><tr><th>When</th><th>Action</th><th>Details</th></tr></thead><tbody>
+          ${data.activity.slice(0,8).map(a => `<tr><td>${fmt(a.at)}</td><td>${esc(a.action)}</td><td>${esc(a.details)}</td></tr>`).join("")}
+          </tbody></table>`
+        : "<p class='empty-hint'>No activity yet.</p>";
+
+      document.getElementById("overview-subs").innerHTML = renderSubsTable(subs.slice(0, 6), data);
+
+      // clients tables
+      const q = (document.getElementById("client-search")?.value || "").toLowerCase();
+      const filtered = clients.filter(c =>
+        !q || c.full_name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || (c.country||"").toLowerCase().includes(q)
+      );
+      const clientTable = (list) => list.length ? `<table class="admin-table"><thead><tr>
+        <th>Name</th><th>Email</th><th>Country</th><th>Status</th><th>Registered</th><th></th>
+      </tr></thead><tbody>${list.map(c => `<tr>
+        <td><strong>${esc(c.full_name)}</strong></td>
+        <td>${esc(c.email)}</td>
+        <td>${esc(c.country||"—")}</td>
+        <td>${esc(c.status)}</td>
+        <td>${fmt(c.created_at)}</td>
+        <td><button type="button" class="btn btn-ghost btn-sm" data-open-client="${c.id}">Open</button></td>
+      </tr>`).join("")}</tbody></table>` : "<p class='empty-hint'>No clients found.</p>";
+      document.getElementById("clients-table").innerHTML = clientTable(filtered);
+      document.getElementById("profiles-table").innerHTML = clientTable(clients);
+
+      // documents
+      const dq = (document.getElementById("doc-search")?.value || "").toLowerCase();
+      const docRows = docs.filter(d => {
+        const c = data.clients.find(x => x.id === d.client_id);
+        const hay = (d.name + " " + d.title + " " + (c?.full_name||"") + " " + (c?.email||"")).toLowerCase();
+        return !dq || hay.includes(dq);
+      }).map(d => {
+        const c = data.clients.find(x => x.id === d.client_id);
+        return `<tr>
+          <td>${esc(d.title || d.name)}</td>
+          <td>Slot ${d.slot}</td>
+          <td>${((d.size||0)/1024).toFixed(1)} KB</td>
+          <td>${esc(c?.full_name || "—")}</td>
+          <td>${fmt(d.uploaded_at)}</td>
+          <td>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-doc="${d.id}">Manage</button>
+            ${d.dataUrl ? `<a class="file-link" href="${d.dataUrl}" download="${esc(d.name)}">Download</a>` : ""}
+          </td>
+        </tr>`;
+      });
+      document.getElementById("docs-table").innerHTML = docRows.length
+        ? `<table class="admin-table"><thead><tr><th>Title</th><th>Slot</th><th>Size</th><th>Client</th><th>Uploaded</th><th></th></tr></thead><tbody>${docRows.join("")}</tbody></table>`
+        : "<p class='empty-hint'>No documents yet.</p>";
+
+      // submissions panels
+      const filter = document.getElementById("sub-status-filter")?.value || "";
+      const subList = filter ? subs.filter(s => s.status === filter) : subs;
+      document.getElementById("subs-table").innerHTML = renderSubsTable(subList, data);
+      document.getElementById("pending-table").innerHTML = renderSubsTable(subs.filter(s => s.status === "pending_review"), data);
+      document.getElementById("approved-table").innerHTML = renderSubsTable(subs.filter(s => s.status === "documents_approved"), data);
+      document.getElementById("completed-table").innerHTML = renderSubsTable(subs.filter(s => s.status === "completed"), data);
+
+      // deleted
+      document.getElementById("deleted-clients").innerHTML = deletedClients.length
+        ? `<table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th></th></tr></thead><tbody>
+          ${deletedClients.map(c => `<tr><td>${esc(c.full_name)}</td><td>${esc(c.email)}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm" data-restore-client="${c.id}">Restore</button></td></tr>`).join("")}
+          </tbody></table>` : "<p class='empty-hint'>No deleted clients.</p>";
+      document.getElementById("deleted-docs").innerHTML = deletedDocs.length
+        ? `<table class="admin-table"><thead><tr><th>File</th><th></th></tr></thead><tbody>
+          ${deletedDocs.map(d => `<tr><td>${esc(d.name)}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm" data-restore-doc="${d.id}">Restore</button></td></tr>`).join("")}
+          </tbody></table>` : "<p class='empty-hint'>No deleted documents.</p>";
+
+      // activity
+      document.getElementById("activity-table").innerHTML = data.activity.length
+        ? `<table class="admin-table"><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody>
+          ${data.activity.map(a => `<tr><td>${fmt(a.at)}</td><td>${esc(a.admin)}</td><td>${esc(a.action)}</td>
+          <td>${esc(a.entity_type)} ${esc((a.entity_id||"").slice(0,10))}</td><td>${esc(a.details)}</td></tr>`).join("")}
+          </tbody></table>` : "<p class='empty-hint'>No activity logged.</p>";
+
+      document.getElementById("settings-email").textContent = data.settings.email;
+      document.getElementById("settings-name").value = data.settings.name || "";
+    }
+
+    function renderSubsTable(list, data) {
+      if (!list.length) return "<p class='empty-hint'>None.</p>";
+      return `<table class="admin-table"><thead><tr>
+        <th>Reference</th><th>Client</th><th>Status</th><th>Submitted</th><th>Approved</th><th></th>
+      </tr></thead><tbody>${list.map(s => {
+        const c = data.clients.find(x => x.id === s.client_id);
+        return `<tr>
+          <td><code>${esc(s.reference)}</code></td>
+          <td>${esc(c?.full_name || "—")}<br><small>${esc(c?.email || "")}</small></td>
+          <td><span class="badge ${s.status==="pending_review"||s.status==="under_review"?"pending":""}">${esc(STATUS_LABEL[s.status]||s.status)}</span></td>
+          <td>${esc(fmtDateDMY(s.submitted_at) || "—")}</td>
+          <td>${esc(fmtDateDMY(s.approved_at) || "—")}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm" data-open-sub="${s.id}">Open</button></td>
+        </tr>`;
+      }).join("")}</tbody></table>`;
+    }
+
+    // search listeners
+    document.getElementById("client-search")?.addEventListener("input", () => renderAll());
+    document.getElementById("doc-search")?.addEventListener("input", () => renderAll());
+    document.getElementById("sub-status-filter")?.addEventListener("change", () => renderAll());
+
+    // ========== DRAWER / MODAL ==========
+    const drawer = document.getElementById("drawer");
+    const drawerBody = document.getElementById("drawer-body");
+    document.getElementById("drawer-close").onclick = () => drawer.classList.remove("open");
+    drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); });
+    const modal = document.getElementById("modal");
+    const modalBody = document.getElementById("modal-body");
+    function openModal(html) { modalBody.innerHTML = html; modal.classList.add("open"); }
+    function closeModal() { modal.classList.remove("open"); }
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+    document.body.addEventListener("click", e => {
+      const oc = e.target.closest("[data-open-client]");
+      if (oc) { openClientDrawer(oc.dataset.openClient); return; }
+      const os = e.target.closest("[data-open-sub]");
+      if (os) { openSubDrawer(os.dataset.openSub); return; }
+      const od = e.target.closest("[data-open-doc]");
+      if (od) { openDocDrawer(od.dataset.openDoc); return; }
+      const rc = e.target.closest("[data-restore-client]");
+      if (rc) {
+        const data = DB.load();
+        const c = data.clients.find(x => x.id === rc.dataset.restoreClient);
+        if (c) { c.deleted = false; c.updated_at = now(); DB.save(data); log("restore_client", "client", c.id, c.full_name); renderAll(); }
+        return;
+      }
+      const rd = e.target.closest("[data-restore-doc]");
+      if (rd) {
+        const data = DB.load();
+        const d = data.documents.find(x => x.id === rd.dataset.restoreDoc);
+        if (d) { d.deleted = false; d.updated_at = now(); DB.save(data); log("restore_document", "document", d.id, d.name); renderAll(); }
+      }
+    });
+
+    function openClientDrawer(id) {
+      const data = DB.load();
+      const c = data.clients.find(x => x.id === id);
+      if (!c) return;
+      const subs = data.submissions.filter(s => s.client_id === id && !s.deleted);
+      const docs = data.documents.filter(d => d.client_id === id && !d.deleted);
+      drawerBody.innerHTML = `
+        <h2>${esc(c.full_name)}</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem">${esc(c.email)} · ${esc(c.country||"—")}<br>
+        Registered ${fmt(c.created_at)} · Updated ${fmt(c.updated_at)}</p>
+        <div class="modal-actions" style="justify-content:flex-start;margin-bottom:1rem">
+          <button type="button" class="btn btn-primary btn-sm" id="dw-edit-client">Edit</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="dw-add-doc">Add document</button>
+          <button type="button" class="btn-danger" id="dw-del-client">Delete</button>
+        </div>
+        <h3 style="font-size:0.95rem;margin-bottom:0.5rem">Submissions</h3>
+        ${subs.map(s => `<div class="doc-row"><div><code>${esc(s.reference)}</code> · ${esc(STATUS_LABEL[s.status]||s.status)}</div>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-sub="${s.id}">Open</button></div>`).join("") || "<p class='empty-hint'>None</p>"}
+        <h3 style="font-size:0.95rem;margin:1rem 0 0.5rem">Documents</h3>
+        ${docs.map(d => `<div class="doc-row"><div>Slot ${d.slot}: ${esc(d.title||d.name)}</div>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-doc="${d.id}">Manage</button></div>`).join("") || "<p class='empty-hint'>None</p>"}
+        <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted)">Notes: ${esc(c.notes||"—")}</p>
+      `;
+      drawer.classList.add("open");
+      document.getElementById("dw-edit-client").onclick = () => editClientModal(c.id);
+      document.getElementById("dw-del-client").onclick = () => {
+        if (!confirm("Soft-delete this client profile? You can restore it later.")) return;
+        const d2 = DB.load();
+        const cl = d2.clients.find(x => x.id === id);
+        if (cl) { cl.deleted = true; cl.updated_at = now(); DB.save(d2); log("delete_client", "client", id, cl.full_name); }
+        drawer.classList.remove("open"); renderAll();
+      };
+      document.getElementById("dw-add-doc").onclick = () => addDocModal(id);
+    }
+
+    function openSubDrawer(id) {
+      const data = DB.load();
+      const s = data.submissions.find(x => x.id === id);
+      if (!s) return;
+      const c = data.clients.find(x => x.id === s.client_id);
+      const docs = data.documents.filter(d => d.submission_id === id && !d.deleted);
+      const opts = Object.keys(STATUS_LABEL).map(k =>
+        `<option value="${k}" ${s.status===k?"selected":""}>${STATUS_LABEL[k]}</option>`).join("");
+      const submittedDMY = fmtDateDMY(s.submitted_at) || "";
+      const approvedDMY = fmtDateDMY(s.approved_at) || "";
+      drawerBody.innerHTML = `
+        <h2>${esc(s.reference)}</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem">${esc(c?.full_name)} · ${esc(c?.email)}</p>
+        <label class="field-row"><label>Status</label>
+          <select id="dw-sub-status" class="status-select" style="width:100%">${opts}</select></label>
+        <label class="field-row">
+          <label>Submitted date <span style="color:var(--text-muted);font-weight:400">(dd/mm/yyyy)</span></label>
+          <input type="text" id="dw-sub-submitted" placeholder="dd/mm/yyyy" value="${esc(submittedDMY)}"
+            inputmode="numeric" autocomplete="off" style="width:100%">
+        </label>
+        <label class="field-row">
+          <label>Approval date <span style="color:var(--text-muted);font-weight:400">(dd/mm/yyyy)</span></label>
+          <input type="text" id="dw-sub-approved" placeholder="dd/mm/yyyy" value="${esc(approvedDMY)}"
+            inputmode="numeric" autocomplete="off" style="width:100%">
+          <small style="display:block;margin-top:0.25rem;color:var(--text-muted);font-size:0.75rem">
+            Set automatically when status is Documents Approved or Completed. You can edit or clear it.
+          </small>
+        </label>
+        <label class="field-row">
+          <label>Publish destination</label>
+          <select id="dw-sub-target" class="status-select" style="width:100%">
+            <option value="review" ${submissionTarget(s)==="review"?"selected":""}>Client Review History</option>
+            <option value="news" ${submissionTarget(s)==="news"?"selected":""}>Public News</option>
+          </select>
+          <small style="display:block;margin-top:0.25rem;color:var(--text-muted);font-size:0.75rem">
+            After approval, the submission appears only on the chosen public page.
+          </small>
+        </label>
+        <label class="field-row">
+          <label>Additional information / Review <span style="color:var(--text-muted);font-weight:400">(client-facing)</span></label>
+          <textarea id="dw-sub-additional" rows="4" placeholder="Client review or news text shown on the public site…">${esc(s.additional_info||"")}</textarea>
+          <small style="display:block;margin-top:0.25rem;color:var(--text-muted);font-size:0.75rem">
+            Shown on the chosen public page when the submission is approved. You can edit or rewrite it.
+          </small>
+        </label>
+        <label class="field-row"><label>Admin notes <span style="color:var(--text-muted);font-weight:400">(internal only)</span></label>
+          <textarea id="dw-sub-notes" rows="3" placeholder="Internal notes, not shown publicly…">${esc(s.admin_notes||"")}</textarea></label>
+        <label class="field-row">
+          <label>Review views <span style="color:var(--text-muted);font-weight:400">(public count)</span></label>
+          <input type="number" id="dw-sub-views" min="0" step="1" value="${Number(s.view_count) || 0}" style="width:100%">
+          <small style="display:block;margin-top:0.25rem;color:var(--text-muted);font-size:0.75rem">
+            Unique visitor sessions: counts once per browser session when someone opens an uploaded image on the public review. You can set or correct this value.
+          </small>
+        </label>
+        <label class="field-row">
+          <label>Likes <span style="color:var(--text-muted);font-weight:400">(public count)</span></label>
+          <input type="number" id="dw-sub-likes" min="0" step="1" value="${Number((s.reactions && s.reactions.like) || 0)}" style="width:100%">
+          <small style="display:block;margin-top:0.25rem;color:var(--text-muted);font-size:0.75rem">
+            Public like count on news cards. Visitors can still toggle like once per session; you can set or correct this value.
+          </small>
+        </label>
+        <button type="button" class="btn btn-primary btn-sm" id="dw-save-sub">Save status & notes</button>
+        <h3 style="font-size:0.95rem;margin:1.25rem 0 0.5rem">Documents</h3>
+        ${(() => {
+          const imgDocs = docs.filter(d => d.dataUrl && ((d.type||"").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name||"")));
+          window.__galleries = window.__galleries || {};
+          window.__galleries["admin-"+s.id] = imgDocs.map(d => ({ src: d.dataUrl, title: d.title || d.name }));
+          return docs.map(d => {
+            const imgIdx = imgDocs.findIndex(x => x.id === d.id);
+            return `<div class="doc-row"><div>Slot ${d.slot}: ${esc(d.name)}
+            ${d.dataUrl ? ` · <a class="file-link" href="${d.dataUrl}" download="${esc(d.name)}">Download</a>` : ""}
+            ${imgIdx >= 0 ? ` · <button type="button" class="file-link" data-gallery="admin-${esc(s.id)}" data-index="${imgIdx}">View</button>` : ""}
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-doc="${d.id}">Manage</button></div>`;
+          }).join("") || "<p class='empty-hint'>No documents</p>";
+        })()}
+      `;
+      drawer.classList.add("open");
+
+      // When status changes to an approved status and date is empty, prefill today
+      const statusEl = document.getElementById("dw-sub-status");
+      const dateEl = document.getElementById("dw-sub-approved");
+      statusEl.addEventListener("change", () => {
+        if (APPROVED_STATUSES.has(statusEl.value) && !dateEl.value.trim()) {
+          dateEl.value = todayDMY();
+        }
+      });
+
+      document.getElementById("dw-save-sub").onclick = () => {
+        const d2 = DB.load();
+        const sub = d2.submissions.find(x => x.id === id);
+        if (!sub) return;
+
+        const newStatus = document.getElementById("dw-sub-status").value;
+        const rawSubmitted = document.getElementById("dw-sub-submitted").value.trim();
+        const rawApproved = document.getElementById("dw-sub-approved").value.trim();
+
+        // Submitted date (required)
+        let submittedAt = sub.submitted_at;
+        if (rawSubmitted) {
+          const parsed = parseDMY(rawSubmitted);
+          if (!parsed) {
+            alert("Submitted date must be in dd/mm/yyyy format (e.g. 02/12/2026).");
+            return;
+          }
+          submittedAt = parsed;
+        } else {
+          alert("Submitted date is required (dd/mm/yyyy).");
+          return;
+        }
+
+        // Approval date (optional, auto-set when approving)
+        let approvedAt = null;
+        if (rawApproved) {
+          approvedAt = parseDMY(rawApproved);
+          if (!approvedAt) {
+            alert("Approval date must be in dd/mm/yyyy format (e.g. 02/12/2026).");
+            return;
+          }
+        } else if (APPROVED_STATUSES.has(newStatus)) {
+          approvedAt = parseDMY(todayDMY());
+        }
+
+        const rawViews = document.getElementById("dw-sub-views").value;
+        let viewCount = parseInt(rawViews, 10);
+        if (isNaN(viewCount) || viewCount < 0) viewCount = 0;
+
+        const rawLikes = document.getElementById("dw-sub-likes").value;
+        let likeCount = parseInt(rawLikes, 10);
+        if (isNaN(likeCount) || likeCount < 0) likeCount = 0;
+
+        const targetEl = document.getElementById("dw-sub-target");
+        const postTarget = targetEl && targetEl.value === "news" ? "news" : "review";
+
+        sub.status = newStatus;
+        sub.submitted_at = submittedAt;
+        sub.post_target = postTarget;
+        sub.additional_info = document.getElementById("dw-sub-additional").value.trim();
+        sub.admin_notes = document.getElementById("dw-sub-notes").value;
+        sub.view_count = viewCount;
+        if (!sub.reactions || typeof sub.reactions !== "object") sub.reactions = {};
+        sub.reactions.like = likeCount;
+        delete sub.reactions.love;
+        delete sub.reactions.star;
+        sub.approved_at = approvedAt;
+        sub.updated_at = now();
+        DB.save(d2);
+        log("set_status", "submission", id,
+          sub.status +
+          " · " + postTarget +
+          " · submitted " + fmtDateDMY(submittedAt) +
+          (approvedAt ? " · approved " + fmtDateDMY(approvedAt) : "") +
+          " · views " + viewCount +
+          " · likes " + likeCount
+        );
+        alert("Saved");
+        openSubDrawer(id); renderAll(); renderPublicReviews();
+      };
+    }
+
+    function openDocDrawer(id) {
+      const data = DB.load();
+      const d = data.documents.find(x => x.id === id);
+      if (!d) return;
+      const c = data.clients.find(x => x.id === d.client_id);
+      drawerBody.innerHTML = `
+        <h2>${esc(d.title || d.name)}</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem">Client: ${esc(c?.full_name||"—")} · Slot ${d.slot}<br>${fmt(d.uploaded_at)}</p>
+        <label class="field-row"><label>Title</label><input type="text" id="dw-doc-title" value="${esc(d.title||d.name)}"></label>
+        <label class="field-row"><label>Description</label><textarea id="dw-doc-desc" rows="2">${esc(d.description||"")}</textarea></label>
+        <label class="field-row"><label>Admin notes</label><textarea id="dw-doc-notes" rows="2">${esc(d.admin_notes||"")}</textarea></label>
+        <label class="field-row"><label>Upload slot (1–3)</label>
+          <select id="dw-doc-slot">${[1,2,3].map(n => `<option value="${n}" ${d.slot===n?"selected":""}>${n}</option>`).join("")}</select></label>
+        <div class="modal-actions" style="justify-content:flex-start">
+          <button type="button" class="btn btn-primary btn-sm" id="dw-save-doc">Save</button>
+          ${d.dataUrl ? `<a class="btn btn-ghost btn-sm" href="${d.dataUrl}" download="${esc(d.name)}">Download</a>` : ""}
+          ${d.dataUrl && ((d.type||"").startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(d.name||"")) ? `<button type="button" class="btn btn-ghost btn-sm" id="dw-view-img">View image</button>` : ""}
+          <button type="button" class="btn-danger" id="dw-del-doc">Delete</button>
+        </div>
+        <label class="field-row" style="margin-top:1rem"><label>Replace file</label>
+          <input type="file" id="dw-replace-file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.txt,.csv"></label>
+        <button type="button" class="btn btn-ghost btn-sm" id="dw-do-replace">Upload replacement</button>
+      `;
+      drawer.classList.add("open");
+      const viewBtn = document.getElementById("dw-view-img");
+      if (viewBtn) viewBtn.onclick = () => openLightbox([{ src: d.dataUrl, title: d.title || d.name }], 0);
+      document.getElementById("dw-save-doc").onclick = () => {
+        const d2 = DB.load();
+        const doc = d2.documents.find(x => x.id === id);
+        if (doc) {
+          doc.title = document.getElementById("dw-doc-title").value;
+          doc.description = document.getElementById("dw-doc-desc").value;
+          doc.admin_notes = document.getElementById("dw-doc-notes").value;
+          doc.slot = +document.getElementById("dw-doc-slot").value;
+          doc.updated_at = now();
+          DB.save(d2); log("update_document", "document", id, doc.title);
+          alert("Saved"); openDocDrawer(id); renderAll();
+        }
+      };
+      document.getElementById("dw-del-doc").onclick = () => {
+        if (!confirm("Soft-delete this document?")) return;
+        const d2 = DB.load();
+        const doc = d2.documents.find(x => x.id === id);
+        if (doc) { doc.deleted = true; doc.updated_at = now(); DB.save(d2); log("delete_document", "document", id, doc.name); }
+        drawer.classList.remove("open"); renderAll();
+      };
+      document.getElementById("dw-do-replace").onclick = async () => {
+        const file = document.getElementById("dw-replace-file").files[0];
+        if (!file) { alert("Choose a file first"); return; }
+        if (file.size > MAX) { alert("File too large"); return; }
+        let dataUrl = null;
+        try { dataUrl = await readFileAsDataURL(file); } catch(_) {}
+        const d2 = DB.load();
+        const doc = d2.documents.find(x => x.id === id);
+        if (doc) {
+          doc.name = file.name; doc.size = file.size; doc.type = file.type; doc.dataUrl = dataUrl;
+          doc.title = doc.title || file.name; doc.updated_at = now();
+          DB.save(d2); log("replace_document", "document", id, file.name);
+          alert("File replaced"); openDocDrawer(id); renderAll();
+        }
+      };
+    }
+
+    function editClientModal(id) {
+      const data = DB.load();
+      const c = data.clients.find(x => x.id === id) || { full_name:"", email:"", country:"", country_code:"", status:"active", notes:"" };
+      openModal(`
+        <h2>${id ? "Edit client" : "New client"}</h2>
+        <label class="field-row"><label>Full name</label><input id="m-name" value="${esc(c.full_name)}"></label>
+        <label class="field-row"><label>Email</label><input id="m-email" type="email" value="${esc(c.email)}"></label>
+        <label class="field-row"><label>Country</label><input id="m-country" value="${esc(c.country||"")}"></label>
+        <label class="field-row"><label>Country code</label><input id="m-cc" maxlength="2" value="${esc(c.country_code||"")}"></label>
+        <label class="field-row"><label>Status</label>
+          <select id="m-status"><option value="active" ${c.status==="active"?"selected":""}>active</option>
+          <option value="archived" ${c.status==="archived"?"selected":""}>archived</option></select></label>
+        <label class="field-row"><label>Notes</label><textarea id="m-notes" rows="2">${esc(c.notes||"")}</textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="m-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="m-save">Save</button>
+        </div>
+      `);
+      document.getElementById("m-cancel").onclick = closeModal;
+      document.getElementById("m-save").onclick = () => {
+        const name = document.getElementById("m-name").value.trim();
+        const email = document.getElementById("m-email").value.trim().toLowerCase();
+        if (!name || !email) { alert("Name and email required"); return; }
+        const d2 = DB.load();
+        if (id) {
+          const cl = d2.clients.find(x => x.id === id);
+          Object.assign(cl, { full_name: name, email, country: document.getElementById("m-country").value,
+            country_code: document.getElementById("m-cc").value, status: document.getElementById("m-status").value,
+            notes: document.getElementById("m-notes").value, updated_at: now() });
+          log("update_client", "client", id, name);
+        } else {
+          const cl = { id: uid(), full_name: name, email, country: document.getElementById("m-country").value,
+            country_code: document.getElementById("m-cc").value, status: document.getElementById("m-status").value,
+            notes: document.getElementById("m-notes").value, created_at: now(), updated_at: now(), deleted: false };
+          d2.clients.push(cl);
+          log("create_client", "client", cl.id, name);
+        }
+        DB.save(d2); closeModal(); renderAll();
+        if (id) openClientDrawer(id);
+      };
+    }
+
+    function addDocModal(clientId) {
+      openModal(`
+        <h2>Add document</h2>
+        <label class="field-row"><label>Title</label><input id="m-dtitle" placeholder="Optional title"></label>
+        <label class="field-row"><label>Slot (1–3)</label>
+          <select id="m-dslot"><option>1</option><option>2</option><option>3</option></select></label>
+        <label class="field-row"><label>File</label><input type="file" id="m-dfile" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.txt,.csv"></label>
+        <label class="field-row"><label>Description</label><textarea id="m-ddesc" rows="2"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="m-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="m-save">Add</button>
+        </div>
+      `);
+      document.getElementById("m-cancel").onclick = closeModal;
+      document.getElementById("m-save").onclick = async () => {
+        const file = document.getElementById("m-dfile").files[0];
+        if (!file) { alert("Choose a file"); return; }
+        if (file.size > MAX) { alert("File too large"); return; }
+        let dataUrl = null;
+        try { dataUrl = await readFileAsDataURL(file); } catch(_) {}
+        const d2 = DB.load();
+        // ensure a submission shell exists
+        let sub = d2.submissions.find(s => s.client_id === clientId && !s.deleted);
+        if (!sub) {
+          sub = { id: uid(), reference: "SYN-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,8).toUpperCase(),
+            client_id: clientId, additional_info: "", status: "under_review", submitted_at: now(), updated_at: now(), admin_notes: "Added by admin", approved_at: null, deleted: false, view_count: 0, reactions: { like: 0 } };
+          d2.submissions.push(sub);
+        }
+        const doc = {
+          id: uid(), client_id: clientId, submission_id: sub.id, slot: +document.getElementById("m-dslot").value,
+          name: file.name, size: file.size, type: file.type, title: document.getElementById("m-dtitle").value || file.name,
+          description: document.getElementById("m-ddesc").value, admin_notes: "",
+          uploaded_at: now(), updated_at: now(), deleted: false, dataUrl
+        };
+        d2.documents.push(doc);
+        DB.save(d2); log("add_document", "document", doc.id, doc.name);
+        closeModal(); openClientDrawer(clientId); renderAll();
+      };
+    }
+
+    document.getElementById("btn-new-client").onclick = () => editClientModal(null);
+
+    document.getElementById("btn-save-settings").onclick = () => {
+      const data = DB.load();
+      data.settings.name = document.getElementById("settings-name").value.trim() || data.settings.name;
+      DB.save(data);
+      log("update_settings", "settings", "name", data.settings.name);
+      document.getElementById("settings-msg").textContent = "Settings saved.";
+    };
+    document.getElementById("btn-change-pw").onclick = () => {
+      const data = DB.load();
+      const cur = document.getElementById("pw-current").value;
+      const neu = document.getElementById("pw-new").value;
+      if (cur !== data.settings.password) { alert("Current password incorrect"); return; }
+      if (!neu || neu.length < 8) { alert("New password must be at least 8 characters"); return; }
+      data.settings.password = neu;
+      DB.save(data);
+      log("change_password", "settings", data.settings.email, "");
+      document.getElementById("settings-msg").textContent = "Password updated.";
+      document.getElementById("pw-current").value = "";
+      document.getElementById("pw-new").value = "";
+    };
+  </script>
+</body>
+</html>
